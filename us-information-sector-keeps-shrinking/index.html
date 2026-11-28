@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Public US labor data to autumn 2026: hiring fell equally across AI exposure, while software industries kept losing jobs after the 2021-22 hiring surplus was gone. The share of AI in this is not identified.">
+<title>The US Information Sector Keeps Shrinking After the Overhiring Unwound</title>
+<link rel="canonical" href="https://alatip.github.io/us-information-sector-keeps-shrinking/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The US Information Sector Keeps Shrinking After the Overhiring Unwound">
+<meta property="og:description" content="Public US labor data to autumn 2026: hiring fell equally across AI exposure, while software industries kept losing jobs after the 2021-22 hiring surplus was gone. The share of AI in this is not identified.">
+<meta property="og:url" content="https://alatip.github.io/us-information-sector-keeps-shrinking/">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Aziz Latipov">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The US Information Sector Keeps Shrinking After the Overhiring Unwound","datePublished":"2026-11-28","author":{"@type":"Person","name":"Aziz Latipov"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500&display=swap">
+
+<style>
+:root{
+  --paper:#F8F9FA; --card:#FFFFFF; --sunk:#F0F2F5;
+  --ink:#12161C; --ink2:#39424F; --muted:#6B7684; --rule:#DDE1E7; --hair:#EAEDF1;
+  --accent:#14548C; --accent-soft:#E4EDF6;
+  --a:#14548C; --b:#BF5B04; --truth:#39424F;
+  --warn-bg:#FBF2E4; --warn-ink:#8A5A00;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1216; --card:#161A20; --sunk:#1C2128;
+    --ink:#E6EAEF; --ink2:#B6BFCA; --muted:#828D9B; --rule:#2A313A; --hair:#222932;
+    --accent:#7FB3E0; --accent-soft:#152838;
+    --a:#4D93D0; --b:#D4762A; --truth:#B6BFCA;
+    --warn-bg:#2A2214; --warn-ink:#D8AA5C;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1216; --card:#161A20; --sunk:#1C2128;
+  --ink:#E6EAEF; --ink2:#B6BFCA; --muted:#828D9B; --rule:#2A313A; --hair:#222932;
+  --accent:#7FB3E0; --accent-soft:#152838;
+  --a:#4D93D0; --b:#D4762A; --truth:#B6BFCA;
+  --warn-bg:#2A2214; --warn-ink:#D8AA5C;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Source Serif 4",Georgia,serif; font-size:17.5px; line-height:1.62;
+  -webkit-font-smoothing:antialiased; font-variant-numeric:oldstyle-nums;
+}
+.page{max-width:1000px; margin:0 auto; padding:0 24px 110px}
+.col{max-width:640px; margin:0 auto}
+.col > * + *{margin-top:1.05em}
+p{margin:0}
+h1,h2,h3{margin:0; line-height:1.2; text-wrap:balance; font-weight:600}
+h1{font-size:clamp(2rem,4.6vw,2.85rem); letter-spacing:-.012em}
+h2{font-size:1.42rem}
+h3{font-size:1.08rem}
+a{color:var(--accent)}
+strong{font-weight:600}
+code,.mono,.eyebrow{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}
+code{font-size:.84em; background:var(--sunk); padding:.1em .35em; border-radius:3px}
+.eyebrow{font-size:.68rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); font-weight:500}
+
+header{padding:82px 0 30px}
+.byline{display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:1.1em; font-family:"JetBrains Mono",monospace; font-size:.74rem; color:var(--muted)}
+.abstract{
+  margin-top:2em; padding:22px 26px; background:var(--card);
+  border-top:2px solid var(--ink); border-bottom:1px solid var(--rule);
+  font-size:.97rem; line-height:1.6; color:var(--ink2);
+}
+.abstract .eyebrow{display:block; margin-bottom:.7em}
+.abstract strong{color:var(--ink)}
+
+section{padding-top:56px}
+.sec-head{display:flex; gap:14px; align-items:baseline; margin-bottom:20px}
+.sec-num{font-family:"JetBrains Mono",monospace; font-size:.78rem; color:var(--accent); padding-top:.3em; flex:none; font-weight:500}
+
+.eq{
+  background:var(--card); border:1px solid var(--rule); border-radius:4px;
+  padding:16px 20px; overflow-x:auto; font-family:"JetBrains Mono",monospace;
+  font-size:.88rem; line-height:1.85;
+}
+.eq .cm{color:var(--muted)}
+.note{background:var(--accent-soft); padding:16px 20px; border-radius:4px; font-size:.95rem}
+.note.warn{background:var(--warn-bg)}
+.note .eyebrow{display:block; margin-bottom:.45em; color:var(--ink2)}
+
+.tw{overflow-x:auto; border:1px solid var(--rule); border-radius:4px; background:var(--card)}
+table{border-collapse:collapse; width:100%; font-size:.88rem; font-family:"JetBrains Mono",monospace}
+th,td{padding:9px 13px; text-align:right; border-bottom:1px solid var(--hair)}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:.66rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:500; background:var(--sunk)}
+tbody tr:last-child td{border-bottom:none}
+td.hi{color:var(--ink); font-weight:500}
+td.dim{color:var(--muted)}
+.tnum{font-variant-numeric:tabular-nums}
+
+figure{margin:0; max-width:880px; margin-inline:auto}
+.fig{background:var(--card); border:1px solid var(--rule); border-radius:4px; overflow:hidden}
+.fig-b{padding:18px 14px 6px}
+figcaption{padding:0 24px 20px; font-size:.85rem; color:var(--muted); line-height:1.55; max-width:66ch}
+figcaption b{color:var(--ink2); font-weight:600}
+.legend{display:flex; flex-wrap:wrap; gap:6px 22px; padding:16px 24px 0; font-size:.8rem; color:var(--ink2); font-family:"JetBrains Mono",monospace}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+.legend i{width:15px; height:2.5px; border-radius:2px}
+.legend i.dash{background:none; border-top:2px dashed var(--truth); height:0}
+svg{display:block; width:100%; height:auto; overflow:visible}
+
+ol,ul{margin:0; padding-left:1.25em}
+li{margin:.42em 0}
+.refs{font-size:.88rem; color:var(--ink2)}
+.refs li{margin:.55em 0}
+.refs .mono{color:var(--muted); font-size:.92em}
+hr.r{border:none; border-top:1px solid var(--rule); margin:0}
+.foot{padding-top:52px; font-size:.86rem; color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>.col p+p,.col p+ul,.col p+ol,.col ul+p,.col ol+p,.col div.note+p,.col p+div.note{margin-top:1.05em} .note .eyebrow{display:block;margin-bottom:.45em} .note p{margin:0}</style>
+<style>.todo{border:1.5px dashed var(--warn-ink);background:var(--warn-bg);color:var(--warn-ink);padding:.7em .9em;border-radius:6px;margin:1em 0;font-size:.95rem}.todo b{display:block;margin-bottom:.3em}.fig{border:1.5px dashed var(--rule);padding:2.2em 1em;text-align:center;color:var(--muted);border-radius:6px;margin:1.2em 0}</style>
+<style>pre.code{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-variant-ligatures:none;font-size:.8rem;line-height:1.45;background:var(--sunk);border:1px solid var(--hair);border-radius:6px;padding:.8em 1em;overflow-x:auto;margin:1em 0;color:var(--ink)} .cap{font-size:.88rem;color:var(--muted);margin-top:-.4em}</style>
+<style>sup.fn{font-size:.7em;line-height:0} sup.fn a{text-decoration:none} .footnotes{font-size:.9rem;color:var(--ink2)} .footnotes ol{padding-left:1.2em} .footnotes li+li{margin-top:.5em}</style>
+<style>.muted{color:var(--muted)}</style>
+<style>.callout{border:none;background:color-mix(in srgb,var(--b) 4%,transparent);border-radius:6px;padding:.7em .9em;margin-top:1.4em!important;color:var(--ink)} .callout a{color:var(--b);text-decoration-color:var(--b)}</style>
+<style>
+:root{--text-primary:var(--ink); --text-secondary:var(--ink2); --text-muted:var(--muted); --border-stronger:var(--rule); --surface-0:var(--card); --font-sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+.figbox{background:var(--card); border:1px solid var(--rule); border-radius:4px; padding:18px 14px 10px; margin-bottom:14px}
+figcaption{padding:0 4px 0}
+.col h3{margin-top:2em}
+.col h3:first-of-type{margin-top:0}
+.col .tw{margin-top:1.05em}
+.tw table td:first-child,.tw table th:first-child{white-space:normal}
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <div class="col">
+    <div class="eyebrow">Technical note · AI Economics · Interim report</div>
+    <h1 style="margin-top:.5em">The US Information Sector Keeps Shrinking After the Overhiring Unwound</h1>
+    <p style="margin-top:.6em; font-size:1.12rem; color:var(--ink2)">Public US labor data, 2019 to autumn 2026, checked against three explanations of why it is hard to get hired: a general slowdown, the end of the 2021–22 hiring boom in technology, and AI.</p>
+    <div class="byline">
+      <span>28 November 2026</span><span>interim report</span><span>exploratory; data as of 13–14 November 2026</span>
+    </div>
+    <div class="abstract">
+      <span class="eyebrow">Abstract</span>
+      We took public US series on hiring, layoffs, jobs by industry and graduate unemployment and asked what each of three explanations of the weak job market predicts. <strong>Economy-wide, the weakness is in hiring.</strong> The monthly hires rate is 3.31% against 3.87% in 2019, while layoffs and quits are both below 2019. The fall is the same in industries with high and low exposure to AI (−15% and −14%), and almost all of it happened in 2022–2024. <strong>The information sector is different.</strong> It has lost 10.7% of its jobs since the 2022 peak and is still losing them. Software industries ran 5–14% above the rest of the economy in 2020–2022; that surplus was gone by 2024, and they have since moved 11–15% below it. The layoff rate in information rose from 1.15% in 2024 to 1.67%, while the economy-wide rate stayed below 2019. The end of the hiring boom accounts for 2022–2024 but not for the continued fall in 2025–2026. <strong>The data do not say how much of that is AI.</strong> They count jobs by industry, not by occupation or seniority, and they do not rule out offshoring, interest rates or a maturing industry.
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="col">
+    <div class="sec-head"><div class="sec-num">1</div><h2>What we wanted to measure and understand</h2></div>
+    <p>It has become common to say that jobs are hard to find, above all for young people and for software engineers, and that AI is the reason. We wanted to see how much of this is visible in public US statistics, and which parts of it the statistics contradict.</p>
+    <p>Three explanations are usually given. Each predicts something different, so they can be told apart at least in part.</p>
+    <ul>
+      <li><strong>A general slowdown.</strong> After the boom of 2021–22 and the rise in interest rates, employers hire less everywhere. This predicts a fall in hiring that started in 2022 and does not depend on what an industry does.</li>
+      <li><strong>The end of overhiring in technology.</strong> Technology companies hired far above their usual pace in 2020–2022 and then corrected. This predicts a fall in technology that stops once employment is back where it would have been without the boom.</li>
+      <li><strong>AI.</strong> Models replace part of the work done at a desk. This predicts a larger fall where more of the work can be handed to a model, and a fall that continues, or grows, as models improve.</li>
+    </ul>
+    <p>The questions were therefore: is the fall in hiring larger in industries exposed to AI; who among job seekers is doing worse than the economic cycle alone would predict; and is there an industry where the fall continues after the hiring boom has been corrected.</p>
+    <p>We also tested one narrower hypothesis. Among desk jobs, AI should press less on work where a licensed person signs the result and answers for it personally, as a lawyer or an auditor does, than on work where nobody signs. Section 3.6 reports that test, including the industries that do not fit.</p>
+    <p>This note covers the United States only.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="sec-head"><div class="sec-num">2</div><h2>How we measured</h2></div>
+    <p>All data are public and were downloaded on 13–14 November 2026. Monthly series run to September or October 2026.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Source</th><th style="text-align:left">What it counts</th><th style="text-align:left">Used for</th></tr></thead>
+      <tbody>
+        <tr><td>BLS JOLTS</td><td style="text-align:left">hires, job openings, quits, layoffs; each as % of employment per month, by industry</td><td style="text-align:left">flows, 3.1, 3.2, 3.5</td></tr>
+        <tr><td>BLS CES</td><td style="text-align:left">jobs on employer payrolls, monthly, by detailed industry</td><td style="text-align:left">jobs by industry, 3.4–3.6</td></tr>
+        <tr><td>New York Fed</td><td style="text-align:left">unemployment and underemployment of college graduates, monthly since 1990, from the Current Population Survey</td><td style="text-align:left">graduates, 3.3</td></tr>
+        <tr><td>BLS Productivity and Costs</td><td style="text-align:left">labor share and real output of the nonfarm business sector, quarterly</td><td style="text-align:left">income, 3.7</td></tr>
+      </tbody>
+    </table></div>
+    <p>The terms below are used in one sense only.</p>
+    <ul>
+      <li><strong>Hires rate, layoff rate, quits rate</strong>: people hired, laid off, or leaving by their own choice during a month, as a percentage of all employed.</li>
+      <li><strong>Jobs</strong>: positions on employer payrolls. A developer who leaves a software company for a bank disappears from the software industry and appears in finance. The series counts industries, not occupations.</li>
+      <li><strong>Information sector</strong>: the BLS sector that holds software publishers, data processing and hosting, telecommunications, film and sound, and publishing. <strong>IT services</strong> (computer systems design and related services, mostly custom programming and systems design) are counted in a different sector, professional services. We report both.</li>
+      <li><strong>Recent graduates</strong>: people aged 22–27 with a bachelor's degree or higher, as defined by the New York Fed. <strong>Young workers without a degree</strong> are the same ages without one.</li>
+      <li><strong>Now</strong>: the average of the latest 12 months for rates, the latest month for job counts.</li>
+    </ul>
+    <p><strong>Exposure to AI.</strong> For the hiring comparison we grouped JOLTS industries by hand. High exposure: information, finance and insurance, professional and business services, private education. Low exposure: manufacturing, construction, transport with warehousing and utilities, accommodation and food. The grouping is ours and coarse.</p>
+    <p><strong>The cycle check.</strong> For each group of workers we fitted, on 1991–2019, how much its unemployment rate changes per year when the rate for all workers changes by one point. We then applied that relation to the change from 2023 to now. The residual is what the group lost beyond what the cycle predicts.</p>
+    <p><strong>The trend.</strong> For each industry we fitted a straight line to the logarithm of monthly jobs over 2015–2019 and continued it to 2026. The gap to that line is reported in percent. The whole private sector is itself 6.7% below its own line, so we also report each industry's gap relative to the private sector: one plus the industry gap, divided by one plus the private-sector gap, minus one.</p>
+    <p><strong>Growth relative to the economy.</strong> For the signature test we took 28 industries where the work is done at a desk, and for each computed its yearly job growth minus the growth of all private jobs, in four periods: 2015–19, 2019–22, 2022–24 and 2024 to now. Two of the 28 have no data, which leaves 26.</p>
+    <p><strong>The signature labels.</strong> Each industry was labelled "a licensed person signs" or "nobody signs". Nine industries had already been examined before the labels were assigned; the other 17 were labelled before their data were downloaded. Only those 17 count as a test, and we report them separately. For some of the 17, a parent industry had been seen earlier (accounting as a whole before offices of certified public accountants, for example).</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="sec-head"><div class="sec-num">3</div><h2>What came out</h2></div>
+
+    <h3>3.1 Employers hire less and lay off less</h3>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>% of employment per month</th><th>2019</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>Now</th></tr></thead>
+      <tbody>
+        <tr><td>Hires</td><td>3.87</td><td>4.20</td><td>3.76</td><td>3.42</td><td>3.32</td><td class="hi">3.31</td></tr>
+        <tr><td>Job openings</td><td>4.53</td><td>6.85</td><td>5.62</td><td>4.65</td><td>4.27</td><td class="hi">4.32</td></tr>
+        <tr><td>Quits</td><td>2.32</td><td class="dim">–</td><td class="dim">–</td><td class="dim">–</td><td class="dim">–</td><td class="hi">1.97</td></tr>
+        <tr><td>Layoffs</td><td>1.21</td><td class="dim">–</td><td class="dim">–</td><td>1.06</td><td>1.12</td><td class="hi">1.08</td></tr>
+      </tbody>
+    </table></div>
+    <p>The hires rate is 14% below 2019. Layoffs are 10% below 2019 and quits 15% below. People who have a job keep it, and employers take on fewer new people. The fall in hiring took place between 2022 and 2024; since 2024 the rate has barely moved.</p>
+
+    <h3>3.2 The fall in hiring does not depend on exposure to AI</h3>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Hires rate</th><th>Now vs 2019</th><th>2022 → 2024</th><th>2024 → now</th></tr></thead>
+      <tbody>
+        <tr><td>High exposure, mean of 4 industries</td><td class="hi">−15%</td><td>−19%</td><td>0%</td></tr>
+        <tr><td>Low exposure, mean of 4 industries</td><td class="hi">−14%</td><td>−21%</td><td>−2%</td></tr>
+        <tr><td>All nonfarm</td><td>−14%</td><td>−19%</td><td>−3%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Hiring fell by the same amount in both groups, and in both almost all of the fall came before 2024. Job openings behave differently after 2024: −15% in the high-exposure group against −6% in the low one. Two industries produce that difference, information (−21%) and private education (−31%).</p>
+
+    <h3>3.3 Recent graduates do worse than the cycle predicts; young people without a degree do not</h3>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Unemployment, %</th><th>Recent graduates</th><th>All graduates</th><th>Young, no degree</th><th>All workers</th><th>Recent graduates minus all workers</th></tr></thead>
+      <tbody>
+        <tr><td>1992</td><td>4.8</td><td>3.4</td><td>10.9</td><td>7.2</td><td>−2.4</td></tr>
+        <tr><td>2007</td><td>3.4</td><td>2.1</td><td>7.9</td><td>4.4</td><td>−1.0</td></tr>
+        <tr><td>2015</td><td>4.8</td><td>2.7</td><td>9.9</td><td>5.2</td><td>−0.5</td></tr>
+        <tr><td>2019</td><td>3.9</td><td>2.2</td><td>6.5</td><td>3.6</td><td>+0.3</td></tr>
+        <tr><td>2023</td><td>4.4</td><td>2.2</td><td>6.5</td><td>3.6</td><td>+0.8</td></tr>
+        <tr><td>2025</td><td>5.4</td><td>2.8</td><td>7.2</td><td>4.1</td><td>+1.3</td></tr>
+        <tr><td>Now</td><td class="hi">5.6</td><td>3.0</td><td>7.4</td><td>4.1</td><td class="hi">+1.5</td></tr>
+      </tbody>
+    </table></div>
+    <p>Thirty years ago a recent graduate was less likely to be unemployed than an average worker by 2.4 points. That advantage shrank through every cycle and changed sign in 2019. Since 2023 the gap has almost doubled, from +0.8 to +1.5.</p>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Change 2023 → now, points</th><th>Actual</th><th>Predicted by the cycle</th><th>Residual</th></tr></thead>
+      <tbody>
+        <tr><td>Recent graduates</td><td>+1.23</td><td>+0.54</td><td class="hi">+0.69</td></tr>
+        <tr><td>All graduates</td><td>+0.76</td><td>+0.41</td><td>+0.35</td></tr>
+        <tr><td>Young workers without a degree</td><td>+0.90</td><td>+0.96</td><td class="hi">−0.07</td></tr>
+      </tbody>
+    </table></div>
+    <p>Young workers without a degree follow the cycle exactly. The extra worsening is found only among people with a degree, and it is twice as large for recent graduates. The residual for recent graduates is about 1.2 standard deviations of past years, so on its own it is within noise.</p>
+    <p>The share of recent graduates working in jobs that do not need a degree went from 39.7% in 2023 to 41.9%. It was 45% in 2010–2015. There is no mass move of graduates into such jobs so far. In the New York Fed's snapshot by field of study, computer engineering (7.8%) and computer science (7.0%) are among the fields with the highest unemployment.</p>
+
+    <h3>3.4 One sector is losing jobs</h3>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Jobs, 2019 = 100</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>Now</th><th>Since peak</th><th>Last 12 months</th></tr></thead>
+      <tbody>
+        <tr><td>All private</td><td>101.6</td><td>103.7</td><td>104.7</td><td>105.2</td><td>106.0</td><td>at peak</td><td>+0.7%</td></tr>
+        <tr><td>Information</td><td>106.9</td><td>105.0</td><td>102.0</td><td>99.9</td><td class="hi">95.5</td><td class="hi">−10.7%</td><td>−4.2%</td></tr>
+        <tr><td>IT services</td><td>111.8</td><td>112.5</td><td>111.1</td><td>109.3</td><td>107.3</td><td>−4.6%</td><td>−1.1%</td></tr>
+        <tr><td>Management consulting</td><td>116.2</td><td>120.9</td><td>121.2</td><td>121.4</td><td>124.2</td><td>at peak</td><td>+2.5%</td></tr>
+        <tr><td>Accounting and bookkeeping</td><td>108.9</td><td>112.2</td><td>112.3</td><td>110.6</td><td>110.4</td><td>−1.7%</td><td>0.0%</td></tr>
+        <tr><td>Legal services</td><td>102.4</td><td>103.1</td><td>104.2</td><td>106.1</td><td>108.7</td><td>at peak</td><td>+1.9%</td></tr>
+        <tr><td>Finance and insurance</td><td>103.8</td><td>104.4</td><td>104.2</td><td>104.8</td><td>103.2</td><td>−1.5%</td><td>−1.4%</td></tr>
+        <tr><td>Health care</td><td>100.8</td><td>105.5</td><td>110.2</td><td>114.1</td><td>117.6</td><td>at peak</td><td>+2.2%</td></tr>
+      </tbody>
+    </table></div>
+    <p>Among the large sectors, information is the only one that has lost a tenth of its jobs, and the loss over the last 12 months (−4.2%) is faster than the average since the peak. IT services are also below their peak. Consulting, legal services and health care are at record levels.</p>
+    <p>The information sector is not only software. Film and sound recording have lost 26.5% of their jobs since 2022, telecommunications shrink by 3–5% a year, and data processing and hosting are 6.3% below their 2023 peak. The sections below therefore look at the software industries one by one.</p>
+  </div>
+</section>
+
+<section style="padding-top:28px">
+  <figure>
+    <div class="figbox"><svg viewBox="0 0 680 554" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" style="font-family:var(--font-sans,sans-serif)">
+<title>US employment by industry: actual versus the 2015–2019 trend continued</title>
+<desc>Six small line charts, 2015 to 2026, index 2019 = 100. Solid line is actual employment, dashed line is the 2015–2019 trend extended. The label at the right end gives the gap in percent.</desc>
+<line x1="38" y1="16" x2="62" y2="16" stroke="var(--text-primary,#111)" stroke-width="2"/><text x="68" y="20" font-size="12" fill="var(--text-secondary,#555)">actual, 2019 = 100</text>
+<line x1="208" y1="16" x2="232" y2="16" stroke="var(--text-muted,#888)" stroke-width="1.5" stroke-dasharray="4 3"/><text x="238" y="20" font-size="12" fill="var(--text-secondary,#555)">2015–19 trend continued</text>
+<text x="438" y="20" font-size="12" fill="var(--text-secondary,#555)">thin lines: ChatGPT, Opus 4.6</text>
+<text x="38" y="58" font-size="12" font-weight="500" fill="var(--text-primary,#111)">Total private</text>
+<line x1="199.0" y1="66" x2="199.0" y2="186" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="263.6" y1="66" x2="263.6" y2="186" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="38" y1="122.6" x2="282" y2="122.6" stroke="var(--border-stronger,#bbb)" stroke-width="1"/>
+<text x="33" y="126.6" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">100</text>
+<path fill="none" stroke="var(--text-muted,#888)" stroke-width="1.5" stroke-dasharray="4 3" d="M38.0 149.6 L48.2 146.7 L58.3 143.7 L68.5 140.7 L78.7 137.6 L88.8 134.6 L99.0 131.5 L109.2 128.3 L119.3 125.2 L129.5 122.0 L139.7 118.8 L149.8 115.6 L160.0 112.3 L170.2 109.0 L180.3 105.7 L190.5 102.4 L200.7 99.0 L210.8 95.6 L221.0 92.2 L231.2 88.7 L241.3 85.2 L251.5 81.7 L261.7 78.1 L271.8 74.5 L277.8 72.4"/>
+<path fill="none" stroke="#898781" stroke-width="2" stroke-linejoin="round" d="M38.8 150.5 L42.2 149.5 L45.6 147.8 L49.0 146.7 L52.4 145.8 L55.8 144.4 L59.2 143.3 L62.6 142.2 L66.0 141.6 L69.3 140.1 L72.7 138.9 L76.1 138.1 L79.5 136.9 L82.9 136.0 L86.3 134.9 L89.7 133.8 L93.1 133.0 L96.5 132.1 L99.8 131.2 L103.2 129.6 L106.6 128.3 L110.0 127.5 L113.4 126.6 L116.8 125.9 L120.2 124.7 L123.6 124.2 L127.0 123.3 L130.3 122.4 L133.7 121.4 L137.1 120.7 L140.5 119.8 L143.9 123.2 L147.3 170.6 L150.7 153.0 L154.1 146.9 L157.5 143.5 L160.8 143.2 L164.2 139.6 L167.6 137.4 L171.0 132.9 L174.4 130.1 L177.8 125.8 L181.2 123.6 L184.6 119.7 L188.0 118.2 L191.3 115.5 L194.7 114.0 L198.1 112.3 L201.5 111.1 L204.9 110.3 L208.3 109.2 L211.7 108.4 L215.1 107.7 L218.5 107.1 L221.8 106.4 L225.2 105.6 L228.6 105.3 L232.0 105.1 L235.4 104.8 L238.8 104.5 L242.2 104.1 L245.6 103.8 L249.0 103.4 L252.3 103.4 L255.7 103.2 L259.1 103.0 L262.5 102.5 L265.9 102.3 L269.3 101.7 L272.7 101.6 L276.1 100.9 L277.8 100.5"/>
+<circle cx="277.8" cy="100.5" r="4" fill="#898781" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="284.8" y="104.5" font-size="12" font-weight="500" fill="var(--text-primary,#111)">-7%</text>
+<text x="284.8" y="76.4" font-size="11" fill="var(--text-muted,#888)">trend</text>
+<text x="48.2" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2015</text>
+<text x="129.5" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="210.8" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="271.8" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+<text x="378" y="58" font-size="12" font-weight="500" fill="var(--text-primary,#111)">Custom computer programming</text>
+<line x1="539.0" y1="66" x2="539.0" y2="186" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="603.6" y1="66" x2="603.6" y2="186" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="378" y1="142.1" x2="622" y2="142.1" stroke="var(--border-stronger,#bbb)" stroke-width="1"/>
+<text x="373" y="146.1" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">100</text>
+<path fill="none" stroke="var(--text-muted,#888)" stroke-width="1.5" stroke-dasharray="4 3" d="M378.0 177.9 L388.2 174.3 L398.3 170.6 L408.5 166.9 L418.7 163.1 L428.8 159.2 L439.0 155.2 L449.2 151.2 L459.3 147.1 L469.5 142.9 L479.7 138.6 L489.8 134.2 L500.0 129.8 L510.2 125.2 L520.3 120.6 L530.5 115.9 L540.7 111.1 L550.8 106.2 L561.0 101.2 L571.2 96.1 L581.3 90.9 L591.5 85.6 L601.7 80.2 L611.8 74.8 L616.1 72.4"/>
+<path fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" d="M378.8 179.6 L382.2 177.3 L385.6 175.8 L389.0 173.1 L392.4 171.6 L395.8 169.9 L399.2 170.5 L402.6 168.3 L406.0 166.1 L409.3 166.2 L412.7 163.8 L416.1 163.5 L419.5 162.8 L422.9 162.4 L426.3 161.6 L429.7 159.9 L433.1 158.5 L436.5 157.7 L439.8 155.9 L443.2 154.5 L446.6 152.9 L450.0 151.3 L453.4 150.3 L456.8 148.1 L460.2 146.2 L463.6 144.5 L467.0 142.6 L470.3 140.6 L473.7 140.4 L477.1 140.1 L480.5 138.6 L483.9 138.8 L487.3 144.0 L490.7 143.3 L494.1 140.4 L497.5 138.9 L500.8 136.6 L504.2 134.5 L507.6 132.0 L511.0 128.7 L514.4 126.8 L517.8 122.0 L521.2 118.4 L524.6 114.6 L528.0 111.6 L531.3 110.0 L534.7 107.6 L538.1 106.5 L541.5 107.7 L544.9 106.7 L548.3 108.0 L551.7 109.3 L555.1 112.4 L558.5 114.3 L561.8 114.8 L565.2 115.7 L568.6 116.0 L572.0 116.6 L575.4 116.6 L578.8 118.0 L582.2 118.2 L585.6 120.4 L589.0 119.5 L592.3 120.2 L595.7 120.4 L599.1 120.3 L602.5 120.6 L605.9 121.0 L609.3 121.1 L612.7 121.9 L616.1 122.2 L616.1 122.2"/>
+<circle cx="616.1" cy="122.2" r="4" fill="#2a78d6" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="623.1" y="126.2" font-size="12" font-weight="500" fill="var(--text-primary,#111)">-17%</text>
+<text x="623.1" y="76.4" font-size="11" fill="var(--text-muted,#888)">trend</text>
+<text x="388.2" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2015</text>
+<text x="469.5" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="550.8" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="611.8" y="200" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+<text x="38" y="228" font-size="12" font-weight="500" fill="var(--text-primary,#111)">Computer systems design</text>
+<line x1="199.0" y1="236" x2="199.0" y2="356" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="263.6" y1="236" x2="263.6" y2="356" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="38" y1="311.8" x2="282" y2="311.8" stroke="var(--border-stronger,#bbb)" stroke-width="1"/>
+<text x="33" y="315.8" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">100</text>
+<path fill="none" stroke="var(--text-muted,#888)" stroke-width="1.5" stroke-dasharray="4 3" d="M38.0 346.7 L48.2 343.0 L58.3 339.2 L68.5 335.4 L78.7 331.5 L88.8 327.5 L99.0 323.5 L109.2 319.4 L119.3 315.3 L129.5 311.1 L139.7 306.8 L149.8 302.4 L160.0 298.0 L170.2 293.5 L180.3 289.0 L190.5 284.3 L200.7 279.6 L210.8 274.9 L221.0 270.0 L231.2 265.1 L241.3 260.1 L251.5 255.0 L261.7 249.9 L271.8 244.6 L276.1 242.4"/>
+<path fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" d="M38.8 349.6 L42.2 348.1 L45.6 345.2 L49.0 343.7 L52.4 341.8 L55.8 340.2 L59.2 338.1 L62.6 337.3 L66.0 335.1 L69.3 332.9 L72.7 331.5 L76.1 330.1 L79.5 327.3 L82.9 327.5 L86.3 327.4 L89.7 327.0 L93.1 326.3 L96.5 325.5 L99.8 323.9 L103.2 322.5 L106.6 321.4 L110.0 319.8 L113.4 318.1 L116.8 315.6 L120.2 317.4 L123.6 315.5 L127.0 312.7 L130.3 310.0 L133.7 308.8 L137.1 308.2 L140.5 308.4 L143.9 308.8 L147.3 316.0 L150.7 316.2 L154.1 314.0 L157.5 311.5 L160.8 308.7 L164.2 304.5 L167.6 303.2 L171.0 297.4 L174.4 292.9 L177.8 291.4 L181.2 288.7 L184.6 285.9 L188.0 285.5 L191.3 285.2 L194.7 285.5 L198.1 282.9 L201.5 281.8 L204.9 281.1 L208.3 281.4 L211.7 281.9 L215.1 282.2 L218.5 281.6 L221.8 282.8 L225.2 283.5 L228.6 283.2 L232.0 282.4 L235.4 284.1 L238.8 284.7 L242.2 285.2 L245.6 286.8 L249.0 287.7 L252.3 290.5 L255.7 292.3 L259.1 293.5 L262.5 294.9 L265.9 295.6 L269.3 295.7 L272.7 297.0 L276.1 299.6 L276.1 299.6"/>
+<circle cx="276.1" cy="299.6" r="4" fill="#eb6834" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="283.1" y="303.6" font-size="12" font-weight="500" fill="var(--text-primary,#111)">-17%</text>
+<text x="283.1" y="246.4" font-size="11" fill="var(--text-muted,#888)">trend</text>
+<text x="48.2" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2015</text>
+<text x="129.5" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="210.8" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="271.8" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+<text x="378" y="228" font-size="12" font-weight="500" fill="var(--text-primary,#111)">Software publishers</text>
+<line x1="539.0" y1="236" x2="539.0" y2="356" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="603.6" y1="236" x2="603.6" y2="356" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="378" y1="317.9" x2="622" y2="317.9" stroke="var(--border-stronger,#bbb)" stroke-width="1"/>
+<text x="373" y="321.9" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">100</text>
+<path fill="none" stroke="var(--text-muted,#888)" stroke-width="1.5" stroke-dasharray="4 3" d="M378.0 349.6 L388.2 346.8 L398.3 343.9 L408.5 340.8 L418.7 337.7 L428.8 334.4 L439.0 330.9 L449.2 327.4 L459.3 323.7 L469.5 319.8 L479.7 315.8 L489.8 311.6 L500.0 307.2 L510.2 302.6 L520.3 297.9 L530.5 293.0 L540.7 287.8 L550.8 282.5 L561.0 276.9 L571.2 271.1 L581.3 265.0 L591.5 258.7 L601.7 252.2 L611.8 245.4 L616.1 242.4"/>
+<path fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" d="M378.8 347.6 L382.2 347.1 L385.6 346.7 L389.0 345.9 L392.4 345.0 L395.8 344.2 L399.2 343.0 L402.6 342.0 L406.0 341.4 L409.3 340.5 L412.7 339.6 L416.1 339.2 L419.5 338.2 L422.9 337.7 L426.3 336.7 L429.7 335.8 L433.1 334.5 L436.5 333.7 L439.8 332.7 L443.2 331.4 L446.6 329.9 L450.0 328.2 L453.4 326.6 L456.8 324.6 L460.2 323.2 L463.6 321.7 L467.0 319.3 L470.3 317.1 L473.7 315.1 L477.1 313.7 L480.5 312.0 L483.9 309.5 L487.3 310.9 L490.7 311.0 L494.1 309.0 L497.5 307.4 L500.8 304.3 L504.2 302.5 L507.6 299.3 L511.0 297.1 L514.4 295.8 L517.8 292.1 L521.2 288.4 L524.6 284.8 L528.0 282.2 L531.3 278.9 L534.7 276.7 L538.1 275.6 L541.5 277.4 L544.9 277.1 L548.3 277.6 L551.7 278.3 L555.1 276.3 L558.5 280.2 L561.8 280.4 L565.2 280.4 L568.6 280.0 L572.0 280.1 L575.4 280.4 L578.8 279.2 L582.2 278.6 L585.6 278.3 L589.0 278.0 L592.3 277.7 L595.7 276.2 L599.1 277.6 L602.5 277.0 L605.9 276.6 L609.3 276.6 L612.7 277.1 L616.1 277.8 L616.1 277.8"/>
+<circle cx="616.1" cy="277.8" r="4" fill="#1baf7a" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="623.1" y="281.8" font-size="12" font-weight="500" fill="var(--text-primary,#111)">-20%</text>
+<text x="623.1" y="246.4" font-size="11" fill="var(--text-muted,#888)">trend</text>
+<text x="388.2" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2015</text>
+<text x="469.5" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="550.8" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="611.8" y="370" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+<text x="38" y="398" font-size="12" font-weight="500" fill="var(--text-primary,#111)">Telephone call centers</text>
+<line x1="199.0" y1="406" x2="199.0" y2="526" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="263.6" y1="406" x2="263.6" y2="526" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="38" y1="433.9" x2="282" y2="433.9" stroke="var(--border-stronger,#bbb)" stroke-width="1"/>
+<text x="33" y="437.9" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">100</text>
+<path fill="none" stroke="var(--text-muted,#888)" stroke-width="1.5" stroke-dasharray="4 3" d="M38.0 415.6 L48.2 417.1 L58.3 418.6 L68.5 420.1 L78.7 421.6 L88.8 423.0 L99.0 424.5 L109.2 425.9 L119.3 427.3 L129.5 428.8 L139.7 430.2 L149.8 431.6 L160.0 433.0 L170.2 434.4 L180.3 435.8 L190.5 437.1 L200.7 438.5 L210.8 439.9 L221.0 441.2 L231.2 442.5 L241.3 443.9 L251.5 445.2 L261.7 446.5 L271.8 447.8 L276.1 448.4"/>
+<path fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" d="M38.8 425.0 L42.2 424.5 L45.6 421.9 L49.0 423.9 L52.4 423.9 L55.8 421.6 L59.2 421.1 L62.6 418.9 L66.0 417.3 L69.3 413.5 L72.7 412.4 L76.1 413.9 L79.5 414.8 L82.9 416.2 L86.3 416.9 L89.7 417.7 L93.1 418.5 L96.5 419.7 L99.8 420.1 L103.2 422.5 L106.6 423.0 L110.0 425.0 L113.4 425.5 L116.8 425.5 L120.2 428.9 L123.6 431.2 L127.0 431.0 L130.3 433.3 L133.7 436.8 L137.1 438.7 L140.5 437.2 L143.9 437.6 L147.3 448.1 L150.7 446.8 L154.1 442.4 L157.5 439.7 L160.8 439.6 L164.2 439.4 L167.6 445.4 L171.0 444.5 L174.4 443.4 L177.8 441.7 L181.2 445.2 L184.6 448.8 L188.0 451.0 L191.3 454.0 L194.7 458.8 L198.1 466.7 L201.5 468.6 L204.9 472.2 L208.3 474.6 L211.7 476.9 L215.1 483.8 L218.5 489.4 L221.8 491.5 L225.2 493.3 L228.6 496.0 L232.0 497.4 L235.4 499.4 L238.8 500.8 L242.2 505.6 L245.6 507.0 L249.0 508.3 L252.3 511.5 L255.7 512.6 L259.1 513.9 L262.5 517.2 L265.9 517.7 L269.3 519.2 L272.7 518.7 L276.1 519.6 L276.1 519.6"/>
+<circle cx="276.1" cy="519.6" r="4" fill="#eda100" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="283.1" y="523.6" font-size="12" font-weight="500" fill="var(--text-primary,#111)">-34%</text>
+<text x="283.1" y="452.4" font-size="11" fill="var(--text-muted,#888)">trend</text>
+<text x="48.2" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2015</text>
+<text x="129.5" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="210.8" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="271.8" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+<text x="378" y="398" font-size="12" font-weight="500" fill="var(--text-primary,#111)">Legal services</text>
+<line x1="539.0" y1="406" x2="539.0" y2="526" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="603.6" y1="406" x2="603.6" y2="526" stroke="var(--text-muted,#888)" stroke-width="1" opacity="0.5"/>
+<line x1="378" y1="481.8" x2="622" y2="481.8" stroke="var(--border-stronger,#bbb)" stroke-width="1"/>
+<text x="373" y="485.8" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">100</text>
+<path fill="none" stroke="var(--text-muted,#888)" stroke-width="1.5" stroke-dasharray="4 3" d="M378.0 507.3 L388.2 504.5 L398.3 501.6 L408.5 498.8 L418.7 496.0 L428.8 493.1 L439.0 490.3 L449.2 487.4 L459.3 484.6 L469.5 481.7 L479.7 478.8 L489.8 475.9 L500.0 473.0 L510.2 470.0 L520.3 467.1 L530.5 464.2 L540.7 461.2 L550.8 458.2 L561.0 455.3 L571.2 452.3 L581.3 449.3 L591.5 446.2 L601.7 443.2 L611.8 440.2 L617.8 438.4"/>
+<path fill="none" stroke="#6250d6" stroke-width="2" stroke-linejoin="round" d="M378.8 505.5 L382.2 505.1 L385.6 504.0 L389.0 504.5 L392.4 502.6 L395.8 502.4 L399.2 503.3 L402.6 503.0 L406.0 502.3 L409.3 500.0 L412.7 498.9 L416.1 497.5 L419.5 493.9 L422.9 495.1 L426.3 490.9 L429.7 491.2 L433.1 490.0 L436.5 490.3 L439.8 490.3 L443.2 489.6 L446.6 488.0 L450.0 486.4 L453.4 486.7 L456.8 487.4 L460.2 486.6 L463.6 484.2 L467.0 482.7 L470.3 481.9 L473.7 479.3 L477.1 477.2 L480.5 473.4 L483.9 472.2 L487.3 514.6 L490.7 506.3 L494.1 500.8 L497.5 495.6 L500.8 492.1 L504.2 484.2 L507.6 482.7 L511.0 481.2 L514.4 475.5 L517.8 470.7 L521.2 468.8 L524.6 466.4 L528.0 462.0 L531.3 456.5 L534.7 463.8 L538.1 461.3 L541.5 460.4 L544.9 461.6 L548.3 461.1 L551.7 456.4 L555.1 454.6 L558.5 452.7 L561.8 452.3 L565.2 451.5 L568.6 448.4 L572.0 450.4 L575.4 448.0 L578.8 445.0 L582.2 441.0 L585.6 436.9 L589.0 435.2 L592.3 431.5 L595.7 429.7 L599.1 427.1 L602.5 424.4 L605.9 424.2 L609.3 421.3 L612.7 415.9 L616.1 414.1 L617.8 412.4"/>
+<circle cx="617.8" cy="412.4" r="4" fill="#6250d6" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="624.8" y="416.4" font-size="12" font-weight="500" fill="var(--text-primary,#111)">+3%</text>
+<text x="624.8" y="442.4" font-size="11" fill="var(--text-muted,#888)">trend</text>
+<text x="388.2" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2015</text>
+<text x="469.5" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="550.8" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="611.8" y="540" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+</svg></div>
+    <figcaption><b>Figure 1.</b> Jobs in six US industries against their own 2015–2019 trend continued to 2026 (dashed). The number at the right is the gap now. The thin vertical lines mark the release of ChatGPT (November 2022) and of Opus 4.6 (February 2026). The trend is not "a world without AI": it also leaves out the pandemic, the rise in interest rates and slower growth of the labor force.</figcaption>
+  </figure>
+</section>
+
+<section style="padding-top:28px">
+  <div class="col">
+    <h3>3.5 The surplus from the hiring boom was gone by 2024; the fall went on</h3>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Gap to own 2015–19 trend, %</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>Now</th></tr></thead>
+      <tbody>
+        <tr><td>All private</td><td>−3.7</td><td>−3.3</td><td>−4.1</td><td>−5.3</td><td>−6.7</td></tr>
+        <tr><td>Information</td><td>+3.8</td><td>+0.9</td><td>−2.9</td><td>−5.9</td><td class="hi">−11.2</td></tr>
+        <tr><td>IT services</td><td>+1.2</td><td>−1.5</td><td>−5.9</td><td>−10.5</td><td class="hi">−15.9</td></tr>
+        <tr><td>Data processing and hosting</td><td>+20.9</td><td>+21.2</td><td>+15.8</td><td>+11.1</td><td>+0.1</td></tr>
+        <tr><td>Legal services</td><td>+0.1</td><td>+0.1</td><td>+0.5</td><td>+1.6</td><td>+3.1</td></tr>
+      </tbody>
+    </table></div>
+    <p>IT services were only 1.2% above their own trend in 2022 and crossed below it in April 2023. Measured against the private sector as a whole, which is itself below trend, the surplus lasted longer and disappeared during 2024. After that the industry moved further down.</p>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Now</th><th>Gap to own trend</th><th>Gap relative to all private</th></tr></thead>
+      <tbody>
+        <tr><td>Custom computer programming</td><td>−17.1%</td><td class="hi">−11.2%</td></tr>
+        <tr><td>Computer systems design</td><td>−16.7%</td><td class="hi">−10.7%</td></tr>
+        <tr><td>Software publishers</td><td>−20.3%</td><td class="hi">−14.5%</td></tr>
+        <tr><td>Telephone call centers</td><td>−33.7%</td><td class="hi">−29.0%</td></tr>
+        <tr><td>Legal services</td><td>+3.1%</td><td class="hi">+10.5%</td></tr>
+      </tbody>
+    </table></div>
+    <p>The same change shows in growth rates, which need no trend line. The table gives yearly job growth minus the growth of all private jobs, in points.</p>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Points per year</th><th>2010–15</th><th>2015–19</th><th>2019–22</th><th>2022–24</th><th>2024–now</th></tr></thead>
+      <tbody>
+        <tr><td>Custom computer programming</td><td>+3.4</td><td>+2.3</td><td>+4.0</td><td>−3.1</td><td>−1.6</td></tr>
+        <tr><td>Computer systems design</td><td>+4.3</td><td>+1.6</td><td>+2.4</td><td>−1.5</td><td>−3.3</td></tr>
+        <tr><td>Software publishers</td><td>+2.9</td><td>+6.8</td><td>+9.8</td><td>−1.7</td><td>−0.2</td></tr>
+        <tr><td>Telephone call centers</td><td>+1.9</td><td>−3.0</td><td>−5.2</td><td>−10.9</td><td>−6.6</td></tr>
+        <tr><td>Legal services</td><td>−1.9</td><td>−1.0</td><td>−0.1</td><td>+0.1</td><td>+1.5</td></tr>
+      </tbody>
+    </table></div>
+    <p>Software grew faster than the economy for twelve years and has grown slower than it since the end of 2022. No such change of sign occurs in these series between 2010 and 2022.</p>
+    <p>Layoffs point the same way. In the economy as a whole the layoff rate is below 2019. In information it is above, and rising.</p>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>% per month</th><th>Quits 2019</th><th>Quits now</th><th>Layoffs 2019</th><th>2024</th><th>2025</th><th>Layoffs now</th></tr></thead>
+      <tbody>
+        <tr><td>All nonfarm</td><td>2.32</td><td>1.97</td><td>1.21</td><td>1.06</td><td>1.12</td><td>1.08</td></tr>
+        <tr><td>Information</td><td>1.60</td><td>1.27</td><td>1.35</td><td>1.15</td><td>1.31</td><td class="hi">1.67</td></tr>
+        <tr><td>Professional and business services</td><td>3.03</td><td>2.05</td><td>1.97</td><td>1.75</td><td>2.05</td><td>2.06</td></tr>
+        <tr><td>Finance and insurance</td><td>1.32</td><td>1.07</td><td>0.42</td><td>0.47</td><td>0.55</td><td>0.54</td></tr>
+        <tr><td>Health care</td><td>2.00</td><td>1.91</td><td>0.66</td><td>0.68</td><td>0.69</td><td>0.68</td></tr>
+      </tbody>
+    </table></div>
+    <p>The difference between the layoff rate in information and in the economy stayed near +0.1 points through 2023–2025, rose to between +0.7 and +0.9 in February–May 2026, and is now +0.5.</p>
+  </div>
+</section>
+
+<section style="padding-top:28px">
+  <figure>
+    <div class="figbox"><svg viewBox="0 0 680 420" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" style="font-family:var(--font-sans,sans-serif)">
+<title>US jobs by industry: gap to the 2015–2019 trend, net of the economy-wide gap</title>
+<desc>Line chart, 2019 to 2026, monthly. Five industries; zero means the industry is as far from its own trend as the whole private economy.</desc>
+<text x="44" y="18" font-size="13" font-weight="500" fill="var(--text-primary,#111)">US jobs: gap to own 2015–19 trend, minus the economy-wide gap, %</text>
+<text x="44" y="36" font-size="12" fill="var(--text-secondary,#555)">0 = as far from trend as total private employment; monthly</text>
+<line x1="44" y1="376.3" x2="490" y2="376.3" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="380.3" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">-30</text>
+<line x1="44" y1="320.7" x2="490" y2="320.7" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="324.7" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">-20</text>
+<line x1="44" y1="265.1" x2="490" y2="265.1" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="269.1" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">-10</text>
+<line x1="44" y1="209.4" x2="490" y2="209.4" stroke="var(--border-stronger,#bbb)" stroke-width="1" opacity="1"/>
+<text x="38" y="213.4" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">0</text>
+<line x1="44" y1="153.8" x2="490" y2="153.8" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="157.8" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">+10</text>
+<line x1="44" y1="98.2" x2="490" y2="98.2" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="102.2" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">+20</text>
+<line x1="262.4" y1="64" x2="262.4" y2="384" stroke="var(--text-muted,#888)" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+<text x="262.4" y="60" font-size="11" text-anchor="middle" fill="var(--text-secondary,#555)">ChatGPT</text>
+<line x1="386.9" y1="64" x2="386.9" y2="384" stroke="var(--text-muted,#888)" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+<text x="386.9" y="60" font-size="11" text-anchor="middle" fill="var(--text-secondary,#555)">Claude Code</text>
+<line x1="439.6" y1="64" x2="439.6" y2="384" stroke="var(--text-muted,#888)" stroke-width="1" stroke-dasharray="2 3" opacity="0.7"/>
+<text x="439.6" y="60" font-size="11" text-anchor="middle" fill="var(--text-secondary,#555)">Opus 4.6</text>
+<path fill="none" stroke="#6250d6" stroke-width="2" stroke-linejoin="round" d="M46.3 211.3 L51.0 210.6 L55.6 209.5 L60.3 210.3 L64.9 209.0 L69.6 208.8 L74.2 208.8 L78.8 208.1 L83.5 207.6 L88.1 207.3 L92.8 206.2 L97.4 206.0 L102.1 203.9 L106.7 203.6 L111.4 197.0 L116.0 133.5 L120.7 146.7 L125.3 167.6 L129.9 171.4 L134.6 173.6 L139.2 176.6 L143.9 178.1 L148.5 177.6 L153.2 174.9 L157.8 174.3 L162.5 172.1 L167.1 173.5 L171.8 173.8 L176.4 175.1 L181.1 178.6 L185.7 180.5 L190.3 180.0 L195.0 179.8 L199.6 181.1 L204.3 182.3 L208.9 183.1 L213.6 183.5 L218.2 186.4 L222.9 186.8 L227.5 185.9 L232.2 185.0 L236.8 185.7 L241.4 184.4 L246.1 188.5 L250.7 191.0 L255.4 190.4 L260.0 190.7 L264.7 190.6 L269.3 191.0 L274.0 191.1 L278.6 192.0 L283.3 192.7 L287.9 192.4 L292.6 190.2 L297.2 189.3 L301.8 189.3 L306.5 188.2 L311.1 188.1 L315.8 186.7 L320.4 183.1 L325.1 186.5 L329.7 183.0 L334.4 186.2 L339.0 184.9 L343.7 183.5 L348.3 184.8 L352.9 184.3 L357.6 182.8 L362.2 182.1 L366.9 180.3 L371.5 179.5 L376.2 178.3 L380.8 176.3 L385.5 175.1 L390.1 172.9 L394.8 172.5 L399.4 171.2 L404.1 169.2 L408.7 167.7 L413.3 166.6 L418.0 165.6 L422.6 164.1 L427.3 163.2 L431.9 162.0 L436.6 161.0 L441.2 159.3 L445.9 160.1 L450.5 158.8 L455.2 158.0 L459.8 154.6 L464.4 153.4 L469.1 152.6 L473.7 152.1 L478.4 151.1"/>
+<path fill="none" stroke="#eb6834" stroke-width="2" stroke-linejoin="round" d="M46.3 214.9 L51.0 215.1 L55.6 213.0 L60.3 211.9 L64.9 209.9 L69.6 207.8 L74.2 207.1 L78.8 206.3 L83.5 207.4 L88.1 208.3 L92.8 208.6 L97.4 210.5 L102.1 211.5 L106.7 212.1 L111.4 208.5 L116.0 125.8 L120.7 144.7 L125.3 169.6 L129.9 178.5 L134.6 182.3 L139.2 185.5 L143.9 186.2 L148.5 187.3 L153.2 184.1 L157.8 183.0 L162.5 181.1 L167.1 181.7 L171.8 179.1 L176.4 183.9 L181.1 182.0 L185.7 180.7 L190.3 179.6 L195.0 177.5 L199.6 182.0 L204.3 182.8 L208.9 184.2 L213.6 182.3 L218.2 188.0 L222.9 184.2 L227.5 187.0 L232.2 187.1 L236.8 190.3 L241.4 192.2 L246.1 195.4 L250.7 196.3 L255.4 195.8 L260.0 195.2 L264.7 194.5 L269.3 196.2 L274.0 196.7 L278.6 197.3 L283.3 200.2 L287.9 200.8 L292.6 201.9 L297.2 204.2 L301.8 203.3 L306.5 207.1 L311.1 206.0 L315.8 208.1 L320.4 209.4 L325.1 212.6 L329.7 214.6 L334.4 216.3 L339.0 215.7 L343.7 217.3 L348.3 217.4 L352.9 217.5 L357.6 220.2 L362.2 222.3 L366.9 223.2 L371.5 225.1 L376.2 226.7 L380.8 227.7 L385.5 230.3 L390.1 232.3 L394.8 233.0 L399.4 235.6 L404.1 238.7 L408.7 241.9 L413.3 243.0 L418.0 246.5 L422.6 249.8 L427.3 250.1 L431.9 251.1 L436.6 254.5 L441.2 252.9 L445.9 257.1 L450.5 258.8 L455.2 259.2 L459.8 259.7 L464.4 262.7 L469.1 266.1 L473.7 269.3"/>
+<path fill="none" stroke="#2a78d6" stroke-width="2" stroke-linejoin="round" d="M46.3 208.3 L51.0 207.3 L55.6 206.9 L60.3 205.5 L64.9 205.3 L69.6 204.2 L74.2 203.7 L78.8 204.7 L83.5 206.7 L88.1 208.2 L92.8 208.9 L97.4 209.9 L102.1 208.4 L106.7 208.4 L111.4 205.8 L116.0 120.4 L120.7 140.5 L125.3 166.0 L129.9 173.0 L134.6 175.0 L139.2 178.0 L143.9 180.1 L148.5 181.9 L153.2 176.3 L157.8 178.5 L162.5 178.8 L167.1 181.1 L171.8 181.7 L176.4 180.4 L181.1 180.6 L185.7 181.8 L190.3 181.7 L195.0 183.4 L199.6 182.3 L204.3 180.7 L208.9 180.0 L213.6 177.6 L218.2 178.0 L222.9 176.8 L227.5 174.8 L232.2 174.1 L236.8 172.0 L241.4 176.8 L246.1 176.0 L250.7 175.7 L255.4 175.5 L260.0 177.9 L264.7 180.1 L269.3 184.6 L274.0 185.9 L278.6 185.6 L283.3 186.3 L287.9 192.2 L292.6 195.7 L297.2 198.3 L301.8 204.1 L306.5 208.3 L311.1 213.3 L315.8 215.4 L320.4 217.4 L325.1 219.2 L329.7 220.9 L334.4 224.4 L339.0 226.1 L343.7 227.3 L348.3 226.8 L352.9 230.8 L357.6 231.5 L362.2 233.1 L366.9 235.1 L371.5 238.5 L376.2 238.6 L380.8 241.2 L385.5 245.0 L390.1 248.3 L394.8 248.7 L399.4 248.7 L404.1 250.8 L408.7 252.0 L413.3 253.0 L418.0 254.4 L422.6 255.2 L427.3 256.4 L431.9 257.0 L436.6 259.5 L441.2 259.2 L445.9 262.2 L450.5 263.9 L455.2 265.0 L459.8 266.7 L464.4 268.6 L469.1 270.5 L473.7 271.8"/>
+<path fill="none" stroke="#1baf7a" stroke-width="2" stroke-linejoin="round" d="M46.3 209.0 L51.0 208.5 L55.6 206.9 L60.3 204.6 L64.9 200.1 L69.6 196.1 L74.2 194.8 L78.8 194.1 L83.5 191.6 L88.1 190.4 L92.8 190.6 L97.4 191.0 L102.1 188.7 L106.7 181.7 L111.4 175.9 L116.0 81.1 L120.7 105.2 L125.3 136.5 L129.9 146.5 L134.6 150.8 L139.2 152.7 L143.9 155.3 L148.5 156.1 L153.2 149.4 L157.8 146.1 L162.5 148.0 L167.1 149.3 L171.8 149.0 L176.4 142.7 L181.1 144.3 L185.7 145.4 L190.3 146.5 L195.0 150.2 L199.6 148.2 L204.3 145.5 L208.9 144.0 L213.6 137.9 L218.2 138.1 L222.9 133.7 L227.5 132.4 L232.2 130.8 L236.8 127.4 L241.4 126.6 L246.1 126.7 L250.7 125.9 L255.4 132.7 L260.0 130.5 L264.7 138.3 L269.3 147.4 L274.0 148.8 L278.6 153.7 L283.3 156.8 L287.9 163.9 L292.6 165.9 L297.2 174.8 L301.8 178.7 L306.5 173.5 L311.1 191.4 L315.8 197.0 L320.4 199.6 L325.1 204.6 L329.7 210.0 L334.4 211.6 L339.0 213.2 L343.7 216.7 L348.3 219.3 L352.9 222.8 L357.6 227.0 L362.2 230.3 L366.9 229.0 L371.5 231.8 L376.2 232.3 L380.8 235.9 L385.5 237.1 L390.1 240.7 L394.8 244.6 L399.4 245.5 L404.1 248.4 L408.7 250.1 L413.3 251.2 L418.0 250.2 L422.6 256.0 L427.3 261.1 L431.9 262.2 L436.6 264.7 L441.2 267.8 L445.9 269.1 L450.5 272.0 L455.2 275.0 L459.8 278.4 L464.4 282.1 L469.1 287.2 L473.7 290.5"/>
+<path fill="none" stroke="#eda100" stroke-width="2" stroke-linejoin="round" d="M46.3 213.1 L51.0 214.2 L55.6 216.9 L60.3 217.5 L64.9 214.9 L69.6 216.6 L74.2 219.2 L78.8 224.7 L83.5 226.4 L88.1 229.3 L92.8 229.4 L97.4 228.8 L102.1 224.3 L106.7 224.6 L111.4 217.7 L116.0 148.8 L120.7 163.9 L125.3 184.6 L129.9 188.5 L134.6 186.2 L139.2 184.3 L143.9 183.5 L148.5 179.9 L153.2 177.0 L157.8 177.0 L162.5 177.7 L167.1 179.9 L171.8 197.9 L176.4 196.4 L181.1 198.6 L185.7 198.5 L190.3 198.7 L195.0 197.1 L199.6 200.0 L204.3 196.7 L208.9 207.1 L213.6 206.5 L218.2 199.8 L222.9 218.7 L227.5 221.6 L232.2 223.9 L236.8 226.2 L241.4 233.1 L246.1 237.9 L250.7 245.1 L255.4 255.7 L260.0 265.4 L264.7 265.8 L269.3 269.5 L274.0 273.2 L278.6 277.4 L283.3 279.3 L287.9 282.5 L292.6 286.3 L297.2 287.2 L301.8 295.5 L306.5 303.9 L311.1 308.6 L315.8 317.2 L320.4 316.6 L325.1 321.1 L329.7 323.6 L334.4 324.7 L339.0 328.9 L343.7 330.2 L348.3 329.5 L352.9 331.9 L357.6 334.1 L362.2 335.6 L366.9 338.3 L371.5 337.6 L376.2 343.2 L380.8 349.0 L385.5 349.3 L390.1 351.1 L394.8 350.9 L399.4 352.8 L404.1 356.0 L408.7 359.7 L413.3 363.9 L418.0 361.0 L422.6 357.2 L427.3 362.7 L431.9 364.1 L436.6 370.4 L441.2 370.4 L445.9 370.1 L450.5 371.1 L455.2 372.9 L459.8 370.3 L464.4 369.7 L469.1 370.0 L473.7 370.8"/>
+<circle cx="478.4" cy="151.1" r="4" fill="#6250d6" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="487.4" y="155.1" font-size="12" fill="var(--text-primary,#111)"><tspan font-weight="500">+10%</tspan> Legal services</text>
+<circle cx="473.7" cy="269.3" r="4" fill="#eb6834" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="482.7" y="273.3" font-size="12" fill="var(--text-primary,#111)"><tspan font-weight="500">-11%</tspan> Computer systems design</text>
+<circle cx="473.7" cy="271.8" r="4" fill="#2a78d6" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="482.7" y="288.3" font-size="12" fill="var(--text-primary,#111)"><tspan font-weight="500">-11%</tspan> Custom programming</text>
+<circle cx="473.7" cy="290.5" r="4" fill="#1baf7a" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="482.7" y="303.3" font-size="12" fill="var(--text-primary,#111)"><tspan font-weight="500">-15%</tspan> Software publishers</text>
+<circle cx="473.7" cy="370.8" r="4" fill="#eda100" stroke="var(--surface-0,#fff)" stroke-width="2"/>
+<text x="482.7" y="374.8" font-size="12" fill="var(--text-primary,#111)"><tspan font-weight="500">-29%</tspan> Call centers</text>
+<text x="71.9" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="127.6" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2020</text>
+<text x="183.4" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2021</text>
+<text x="239.1" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2022</text>
+<text x="294.9" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="350.6" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2024</text>
+<text x="406.4" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2025</text>
+<text x="462.1" y="406" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+</svg></div>
+    <figcaption><b>Figure 2.</b> The same gaps with the economy-wide gap removed. Zero means the industry is as far from its 2015–2019 trend as private employment as a whole. Software industries were above zero through 2020–2022, crossed it in 2023–2024 and have kept falling.</figcaption>
+  </figure>
+</section>
+
+<section style="padding-top:28px">
+  <div class="col">
+    <h3>3.6 Desk work with and without a signature</h3>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Median growth relative to all private, points per year</th><th>Industries</th><th>2015–19</th><th>2022–24</th><th>2024–now</th></tr></thead>
+      <tbody>
+        <tr><td>All 26: a licensed person signs</td><td>8</td><td>+0.6</td><td>−0.9</td><td class="hi">+1.5</td></tr>
+        <tr><td>All 26: nobody signs</td><td>18</td><td>+0.4</td><td>−1.5</td><td class="hi">−1.0</td></tr>
+        <tr><td>Labelled before the data: signs</td><td>6</td><td>+0.8</td><td>−1.4</td><td class="hi">−0.1</td></tr>
+        <tr><td>Labelled before the data: nobody signs</td><td>11</td><td>−0.3</td><td>−0.8</td><td class="hi">−0.4</td></tr>
+      </tbody>
+    </table></div>
+    <p>On all 26 industries the difference is large, +1.5 against −1.0. On the 17 that were labelled before their data were seen it is −0.1 against −0.4: the same direction, and small. Weighted by the number of jobs, the 17 give the opposite sign, −1.2 for the signature group against −0.8. The honest reading is that the hypothesis is not confirmed.</p>
+    <p>Industries that do not fit, all in the signature group:</p>
+    <ul>
+      <li><strong>Offices of certified public accountants</strong>: 546 thousand jobs in 2023, 516 thousand now, while hourly pay grows 4.3% a year against 3.9% in the private sector.</li>
+      <li><strong>Real estate agents and brokers</strong>: −9.9% since the peak in June 2022.</li>
+      <li><strong>Insurance agencies</strong> and <strong>architectural services</strong>: growing slower than the economy since 2024.</li>
+    </ul>
+    <p>Real estate has a simpler explanation than AI. Mortgage lenders have lost 39.6% of their jobs since their peak in mid-2021 and mortgage brokers 38.8%. The fall among agents and lenders follows the housing market.</p>
+  </div>
+</section>
+
+<section style="padding-top:28px">
+  <figure>
+    <div class="figbox"><svg viewBox="0 0 680 620" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" style="font-family:var(--font-sans,sans-serif)">
+<title>US desk-work industries: jobs relative to total private employment, December 2022 = 100</title>
+<desc>Line chart 2019 to 2026 with 26 industries in two colours: blue where a licensed person signs the work, orange where nobody does. The two groups overlap.</desc>
+<text x="44" y="18" font-size="13" font-weight="500" fill="var(--text-primary,#111)">US desk-work industries: jobs relative to the whole economy, Dec 2022 = 100</text>
+<line x1="44" y1="36" x2="66" y2="36" stroke="#2a78d6" stroke-width="2"/><text x="72" y="40" font-size="12" fill="var(--text-secondary,#555)">a licensed person signs</text>
+<line x1="234" y1="36" x2="256" y2="36" stroke="#eb6834" stroke-width="2" stroke-dasharray="5 3"/><text x="262" y="40" font-size="12" fill="var(--text-secondary,#555)">nobody signs</text>
+<line x1="44" y1="590.0" x2="430" y2="590.0" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="594.0" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">70</text>
+<line x1="44" y1="461.0" x2="430" y2="461.0" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="465.0" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">80</text>
+<line x1="44" y1="332.0" x2="430" y2="332.0" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="336.0" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">90</text>
+<line x1="44" y1="202.9" x2="430" y2="202.9" stroke="var(--border-stronger,#bbb)" stroke-width="1" opacity="1"/>
+<text x="38" y="206.9" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">100</text>
+<line x1="44" y1="73.9" x2="430" y2="73.9" stroke="var(--border-stronger,#bbb)" stroke-width="0.5" opacity="0.5"/>
+<text x="38" y="77.9" font-size="11" text-anchor="end" fill="var(--text-muted,#888)">110</text>
+<line x1="235.0" y1="64" x2="235.0" y2="590" stroke="var(--text-muted,#888)" stroke-dasharray="2 3"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 200.0 L54.1 197.9 L62.1 198.8 L70.1 200.6 L78.2 199.9 L86.2 198.9 L94.3 195.7 L102.3 181.8 L110.3 68.2 L118.4 127.3 L126.4 141.6 L134.5 146.2 L142.5 140.9 L150.6 141.3 L158.6 147.1 L166.6 161.7 L174.7 162.2 L182.7 170.2 L190.8 175.0 L198.8 184.6 L206.8 182.7 L214.9 183.7 L222.9 200.5 L231.0 202.1 L239.0 204.9 L247.1 209.3 L255.1 212.3 L263.1 207.6 L271.2 207.2 L279.2 206.1 L287.3 207.7 L295.3 209.1 L303.3 205.4 L311.4 209.2 L319.4 206.4 L327.5 202.9 L335.5 198.0 L343.6 192.7 L351.6 191.2 L359.6 185.7 L367.7 183.3 L375.7 180.1 L383.8 177.6 L391.8 177.9 L399.8 175.4 L407.9 167.7 L415.9 167.0 L419.9 166.0"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 312.2 L54.1 302.6 L62.1 308.4 L70.1 302.4 L78.2 296.9 L86.2 292.9 L94.3 293.9 L102.3 266.5 L110.3 141.8 L118.4 210.7 L126.4 231.8 L134.5 244.9 L142.5 219.6 L150.6 218.8 L158.6 206.5 L166.6 220.3 L174.7 222.5 L182.7 215.5 L190.8 226.6 L198.8 236.5 L206.8 237.1 L214.9 233.3 L222.9 217.8 L231.0 207.0 L239.0 199.2 L247.1 205.0 L255.1 210.8 L263.1 207.3 L271.2 218.1 L279.2 224.4 L287.3 226.5 L295.3 237.1 L303.3 242.7 L311.4 245.2 L319.4 254.7 L327.5 265.5 L335.5 272.0 L343.6 268.8 L351.6 266.2 L359.6 269.6 L367.7 268.2 L375.7 277.1 L383.8 284.2 L391.8 295.0 L399.8 297.1 L407.9 299.0 L415.9 306.7 L415.9 306.7"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 94.7 L54.1 169.6 L62.1 192.3 L70.1 196.8 L78.2 218.0 L86.2 257.3 L94.3 235.6 L102.3 208.9 L110.3 64.0 L118.4 114.2 L126.4 195.6 L134.5 178.0 L142.5 164.3 L150.6 212.5 L158.6 233.2 L166.6 178.7 L174.7 253.0 L182.7 328.6 L190.8 381.0 L198.8 274.0 L206.8 194.8 L214.9 168.1 L222.9 188.1 L231.0 169.8 L239.0 293.8 L247.1 213.9 L255.1 179.1 L263.1 206.9 L271.2 226.6 L279.2 229.8 L287.3 179.3 L295.3 205.7 L303.3 133.3 L311.4 211.3 L319.4 200.6 L327.5 227.8 L335.5 237.0 L343.6 200.1 L351.6 166.1 L359.6 159.7 L367.7 168.0 L375.7 107.7 L383.8 122.4 L391.8 137.3 L399.8 162.8 L407.9 154.2 L415.9 140.8 L415.9 140.8"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 229.9 L54.1 225.8 L62.1 224.5 L70.1 222.4 L78.2 226.5 L86.2 212.7 L94.3 216.3 L102.3 203.8 L110.3 77.6 L118.4 203.9 L126.4 207.7 L134.5 221.9 L142.5 222.0 L150.6 224.9 L158.6 221.8 L166.6 230.7 L174.7 226.9 L182.7 232.2 L190.8 220.3 L198.8 226.3 L206.8 242.8 L214.9 230.4 L222.9 216.4 L231.0 206.2 L239.0 209.2 L247.1 203.5 L255.1 200.3 L263.1 196.7 L271.2 208.0 L279.2 212.4 L287.3 215.8 L295.3 222.2 L303.3 226.9 L311.4 228.8 L319.4 240.4 L327.5 249.5 L335.5 240.9 L343.6 241.9 L351.6 238.6 L359.6 235.7 L367.7 231.3 L375.7 229.6 L383.8 234.9 L391.8 238.5 L399.8 242.3 L407.9 239.7 L415.9 240.5 L415.9 240.5"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 200.5 L54.1 191.9 L62.1 189.3 L70.1 191.0 L78.2 197.4 L86.2 191.8 L94.3 202.1 L102.3 172.4 L110.3 64.0 L118.4 137.8 L126.4 133.9 L134.5 138.9 L142.5 128.7 L150.6 141.3 L158.6 154.9 L166.6 159.0 L174.7 160.0 L182.7 169.2 L190.8 175.0 L198.8 180.4 L206.8 180.6 L214.9 185.2 L222.9 182.4 L231.0 205.4 L239.0 213.2 L247.1 221.4 L255.1 219.3 L263.1 221.9 L271.2 225.2 L279.2 225.6 L287.3 238.4 L295.3 229.0 L303.3 227.9 L311.4 220.1 L319.4 235.9 L327.5 237.7 L335.5 236.1 L343.6 235.7 L351.6 235.4 L359.6 232.8 L367.7 236.8 L375.7 218.6 L383.8 214.7 L391.8 217.3 L399.8 206.7 L407.9 197.4 L415.9 181.4 L415.9 181.4"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 312.9 L54.1 309.9 L62.1 310.0 L70.1 307.8 L78.2 314.3 L86.2 318.2 L94.3 323.3 L102.3 301.6 L110.3 135.6 L118.4 207.3 L126.4 223.0 L134.5 237.1 L142.5 223.2 L150.6 236.4 L158.6 228.5 L166.6 233.8 L174.7 236.7 L182.7 227.1 L190.8 238.9 L198.8 235.2 L206.8 227.6 L214.9 214.5 L222.9 212.0 L231.0 205.6 L239.0 201.1 L247.1 194.3 L255.1 192.2 L263.1 190.4 L271.2 188.3 L279.2 185.1 L287.3 188.0 L295.3 192.6 L303.3 188.0 L311.4 186.9 L319.4 183.9 L327.5 182.2 L335.5 179.6 L343.6 170.4 L351.6 165.8 L359.6 158.4 L367.7 155.5 L375.7 147.8 L383.8 144.2 L391.8 136.8 L399.8 139.1 L407.9 131.2 L415.9 131.9 L419.9 130.1"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 304.1 L54.1 302.7 L62.1 303.1 L70.1 298.6 L78.2 298.9 L86.2 303.9 L94.3 301.3 L102.3 286.1 L110.3 116.1 L118.4 183.4 L126.4 191.9 L134.5 198.1 L142.5 199.2 L150.6 200.7 L158.6 211.6 L166.6 217.9 L174.7 219.2 L182.7 224.6 L190.8 219.6 L198.8 221.9 L206.8 215.3 L214.9 214.6 L222.9 219.6 L231.0 205.1 L239.0 201.4 L247.1 201.1 L255.1 191.5 L263.1 191.6 L271.2 189.2 L279.2 181.9 L287.3 181.2 L295.3 179.3 L303.3 178.8 L311.4 173.0 L319.4 170.3 L327.5 168.6 L335.5 160.9 L343.6 162.7 L351.6 164.2 L359.6 165.3 L367.7 168.5 L375.7 174.8 L383.8 183.0 L391.8 191.5 L399.8 201.3 L407.9 207.5 L415.9 214.4 L415.9 214.4"/>
+<path fill="none" stroke="#2a78d6" stroke-width="1.5" opacity="0.85" d="M46.0 326.2 L54.1 320.9 L62.1 313.8 L70.1 313.7 L78.2 311.4 L86.2 310.7 L94.3 312.1 L102.3 297.6 L110.3 185.3 L118.4 232.8 L126.4 240.6 L134.5 230.0 L142.5 208.3 L150.6 209.0 L158.6 181.9 L166.6 164.4 L174.7 161.4 L182.7 164.5 L190.8 171.2 L198.8 166.0 L206.8 163.6 L214.9 182.0 L222.9 194.2 L231.0 197.1 L239.0 208.2 L247.1 215.2 L255.1 227.6 L263.1 228.9 L271.2 228.3 L279.2 235.5 L287.3 236.4 L295.3 256.7 L303.3 272.9 L311.4 284.5 L319.4 294.8 L327.5 297.7 L335.5 320.6 L343.6 317.2 L351.6 318.8 L359.6 320.2 L367.7 316.3 L375.7 311.8 L383.8 318.6 L391.8 321.2 L399.8 322.7 L407.9 335.8 L415.9 346.9 L415.9 346.9"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 413.7 L54.1 418.8 L62.1 417.3 L70.1 405.7 L78.2 415.4 L86.2 421.8 L94.3 435.8 L102.3 397.1 L110.3 458.5 L118.4 481.2 L126.4 455.5 L134.5 457.4 L142.5 368.1 L150.6 368.8 L158.6 350.6 L166.6 326.5 L174.7 290.7 L182.7 276.5 L190.8 257.4 L198.8 237.1 L206.8 233.6 L214.9 216.9 L222.9 219.6 L231.0 202.4 L239.0 207.8 L247.1 204.4 L255.1 174.8 L263.1 200.0 L271.2 207.9 L279.2 189.1 L287.3 137.1 L295.3 142.3 L303.3 131.6 L311.4 140.0 L319.4 157.0 L327.5 187.4 L335.5 233.2 L343.6 234.2 L351.6 235.9 L359.6 232.6 L367.7 215.5 L375.7 213.4 L383.8 215.0 L391.8 227.8 L399.8 221.0 L407.9 205.8 L415.9 219.5 L415.9 219.5"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 259.3 L54.1 250.5 L62.1 257.5 L70.1 255.8 L78.2 265.7 L86.2 267.1 L94.3 272.7 L102.3 260.0 L110.3 155.0 L118.4 196.8 L126.4 206.3 L134.5 205.1 L142.5 168.7 L150.6 165.5 L158.6 142.9 L166.6 173.3 L174.7 165.3 L182.7 167.2 L190.8 183.3 L198.8 194.9 L206.8 185.5 L214.9 189.1 L222.9 191.5 L231.0 201.4 L239.0 204.6 L247.1 209.9 L255.1 202.6 L263.1 185.6 L271.2 191.4 L279.2 197.4 L287.3 197.8 L295.3 203.6 L303.3 209.6 L311.4 221.6 L319.4 219.1 L327.5 218.8 L335.5 225.1 L343.6 218.8 L351.6 222.2 L359.6 229.6 L367.7 219.7 L375.7 220.5 L383.8 230.2 L391.8 238.8 L399.8 226.0 L407.9 221.5 L415.9 220.0 L415.9 220.0"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 363.2 L54.1 356.2 L62.1 349.0 L70.1 341.6 L78.2 343.8 L86.2 344.2 L94.3 339.1 L102.3 329.6 L110.3 189.3 L118.4 252.8 L126.4 258.7 L134.5 262.7 L142.5 251.0 L150.6 252.3 L158.6 246.3 L166.6 244.8 L174.7 243.7 L182.7 233.5 L190.8 222.5 L198.8 216.1 L206.8 205.8 L214.9 207.2 L222.9 200.2 L231.0 200.4 L239.0 210.6 L247.1 208.2 L255.1 218.4 L263.1 227.3 L271.2 245.2 L279.2 256.7 L287.3 261.0 L295.3 268.3 L303.3 270.7 L311.4 274.2 L319.4 275.1 L327.5 283.3 L335.5 285.2 L343.6 297.2 L351.6 294.0 L359.6 297.4 L367.7 298.7 L375.7 299.1 L383.8 302.3 L391.8 304.3 L399.8 306.7 L407.9 311.1 L415.9 314.6 L415.9 314.6"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 314.6 L54.1 307.7 L62.1 298.2 L70.1 289.6 L78.2 287.4 L86.2 287.2 L94.3 290.7 L102.3 281.5 L110.3 139.5 L118.4 210.3 L126.4 222.7 L134.5 223.7 L142.5 211.2 L150.6 205.6 L158.6 207.3 L166.6 197.4 L174.7 187.3 L182.7 196.0 L190.8 191.9 L198.8 193.2 L206.8 196.7 L214.9 205.1 L222.9 211.4 L231.0 206.0 L239.0 205.2 L247.1 204.7 L255.1 209.9 L263.1 214.5 L271.2 218.2 L279.2 217.7 L287.3 224.9 L295.3 230.6 L303.3 230.0 L311.4 227.5 L319.4 235.6 L327.5 239.2 L335.5 242.5 L343.6 250.3 L351.6 255.0 L359.6 267.1 L367.7 274.9 L375.7 280.6 L383.8 288.2 L391.8 291.6 L399.8 293.9 L407.9 299.4 L415.9 312.3 L415.9 312.3"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 590.0 L54.1 588.7 L62.1 567.9 L70.1 549.2 L78.2 533.7 L86.2 521.7 L94.3 508.2 L102.3 475.5 L110.3 341.3 L118.4 401.8 L126.4 401.1 L134.5 395.6 L142.5 365.6 L150.6 359.6 L158.6 335.0 L166.6 327.9 L174.7 324.5 L182.7 303.0 L190.8 275.5 L198.8 254.2 L206.8 235.1 L214.9 213.3 L222.9 198.3 L231.0 193.8 L239.0 214.8 L247.1 214.2 L255.1 222.1 L263.1 231.9 L271.2 215.4 L279.2 253.0 L287.3 256.6 L295.3 259.0 L303.3 257.1 L311.4 258.0 L319.4 261.9 L327.5 252.2 L335.5 248.5 L343.6 246.6 L351.6 244.8 L359.6 242.5 L367.7 229.6 L375.7 243.0 L383.8 238.7 L391.8 236.3 L399.8 237.9 L407.9 242.9 L415.9 251.4 L415.9 251.4"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 422.7 L54.1 414.0 L62.1 411.9 L70.1 405.1 L78.2 395.5 L86.2 391.8 L94.3 390.2 L102.3 376.7 L110.3 277.3 L118.4 325.4 L126.4 333.8 L134.5 329.7 L142.5 306.4 L150.6 297.2 L158.6 282.9 L166.6 281.1 L174.7 270.5 L182.7 248.2 L190.8 241.4 L198.8 231.8 L206.8 232.6 L214.9 226.8 L222.9 222.2 L231.0 207.3 L239.0 195.9 L247.1 193.6 L255.1 192.3 L263.1 189.1 L271.2 192.7 L279.2 196.0 L287.3 203.0 L295.3 209.3 L303.3 208.4 L311.4 208.6 L319.4 212.9 L327.5 208.0 L335.5 213.0 L343.6 209.7 L351.6 209.2 L359.6 211.4 L367.7 210.6 L375.7 206.2 L383.8 205.2 L391.8 202.2 L399.8 202.9 L407.9 196.7 L415.9 199.7 L415.9 199.7"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 179.2 L54.1 182.1 L62.1 191.0 L70.1 193.7 L78.2 204.3 L86.2 199.9 L94.3 209.1 L102.3 214.0 L110.3 150.1 L118.4 230.6 L126.4 253.6 L134.5 267.7 L142.5 276.3 L150.6 275.5 L158.6 275.2 L166.6 275.4 L174.7 262.4 L182.7 258.9 L190.8 251.2 L198.8 223.1 L206.8 223.2 L214.9 205.8 L222.9 201.3 L231.0 202.3 L239.0 203.2 L247.1 204.4 L255.1 211.4 L263.1 216.6 L271.2 222.2 L279.2 228.7 L287.3 224.9 L295.3 239.7 L303.3 235.4 L311.4 243.7 L319.4 248.0 L327.5 252.9 L335.5 264.0 L343.6 277.0 L351.6 281.1 L359.6 274.8 L367.7 280.7 L375.7 271.9 L383.8 295.1 L391.8 285.5 L399.8 287.9 L407.9 295.7 L415.9 296.6 L419.9 297.0"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 64.0 L54.1 64.0 L62.1 64.0 L70.1 64.0 L78.2 64.0 L86.2 64.0 L94.3 64.0 L102.3 64.0 L110.3 80.5 L118.4 113.2 L126.4 128.3 L134.5 131.2 L142.5 128.4 L150.6 133.7 L158.6 101.5 L166.6 127.9 L174.7 162.3 L182.7 178.2 L190.8 187.8 L198.8 206.2 L206.8 226.3 L214.9 199.3 L222.9 219.2 L231.0 198.5 L239.0 225.7 L247.1 255.9 L255.1 264.4 L263.1 296.2 L271.2 300.1 L279.2 313.2 L287.3 315.2 L295.3 329.0 L303.3 341.2 L311.4 356.3 L319.4 362.1 L327.5 401.7 L335.5 433.4 L343.6 453.5 L351.6 473.7 L359.6 501.1 L367.7 522.3 L375.7 511.7 L383.8 503.4 L391.8 518.2 L399.8 548.4 L407.9 528.0 L415.9 516.9 L415.9 516.9"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 233.1 L54.1 224.2 L62.1 237.2 L70.1 246.3 L78.2 247.0 L86.2 245.9 L94.3 254.0 L102.3 250.4 L110.3 251.9 L118.4 260.8 L126.4 257.0 L134.5 250.8 L142.5 228.4 L150.6 238.7 L158.6 222.6 L166.6 199.1 L174.7 201.7 L182.7 194.1 L190.8 211.6 L198.8 204.7 L206.8 180.4 L214.9 184.1 L222.9 196.1 L231.0 209.5 L239.0 200.9 L247.1 196.7 L255.1 208.0 L263.1 205.6 L271.2 206.4 L279.2 216.7 L287.3 200.4 L295.3 224.0 L303.3 237.6 L311.4 243.3 L319.4 245.2 L327.5 226.2 L335.5 251.6 L343.6 256.8 L351.6 262.9 L359.6 256.4 L367.7 262.7 L375.7 255.1 L383.8 256.7 L391.8 244.7 L399.8 254.2 L407.9 241.4 L415.9 226.0 L419.9 242.4"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 64.0 L54.1 64.0 L62.1 64.0 L70.1 64.0 L78.2 64.0 L86.2 64.0 L94.3 64.0 L102.3 64.0 L110.3 64.0 L118.4 64.0 L126.4 64.0 L134.5 64.0 L142.5 64.0 L150.6 64.0 L158.6 64.0 L166.6 71.2 L174.7 99.0 L182.7 125.4 L190.8 134.5 L198.8 148.9 L206.8 149.0 L214.9 163.7 L222.9 185.4 L231.0 203.1 L239.0 211.6 L247.1 238.9 L255.1 268.4 L263.1 285.4 L271.2 290.3 L279.2 292.5 L287.3 340.6 L295.3 352.7 L303.3 359.9 L311.4 373.2 L319.4 386.3 L327.5 399.9 L335.5 408.6 L343.6 421.6 L351.6 425.9 L359.6 427.3 L367.7 447.4 L375.7 458.1 L383.8 478.7 L391.8 488.3 L399.8 495.3 L407.9 509.9 L415.9 527.3 L415.9 527.3"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 193.5 L54.1 179.3 L62.1 176.6 L70.1 172.8 L78.2 167.8 L86.2 159.6 L94.3 157.2 L102.3 138.0 L110.3 64.0 L118.4 64.0 L126.4 78.9 L134.5 102.3 L142.5 110.6 L150.6 136.4 L158.6 148.9 L166.6 165.7 L174.7 169.0 L182.7 174.5 L190.8 175.7 L198.8 183.4 L206.8 185.2 L214.9 192.4 L222.9 196.5 L231.0 200.6 L239.0 206.0 L247.1 209.7 L255.1 212.4 L263.1 213.2 L271.2 216.6 L279.2 224.8 L287.3 227.3 L295.3 233.4 L303.3 227.2 L311.4 225.1 L319.4 225.2 L327.5 225.8 L335.5 224.3 L343.6 225.5 L351.6 229.1 L359.6 232.8 L367.7 238.3 L375.7 241.2 L383.8 248.4 L391.8 256.5 L399.8 267.8 L407.9 271.4 L415.9 279.1 L415.9 279.1"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 348.9 L54.1 345.6 L62.1 332.5 L70.1 329.4 L78.2 328.4 L86.2 320.4 L94.3 317.2 L102.3 298.3 L110.3 221.3 L118.4 258.3 L126.4 282.7 L134.5 295.0 L142.5 273.7 L150.6 274.0 L158.6 263.8 L166.6 275.9 L174.7 252.7 L182.7 255.1 L190.8 250.1 L198.8 243.5 L206.8 227.8 L214.9 203.4 L222.9 203.0 L231.0 205.2 L239.0 206.0 L247.1 199.2 L255.1 196.6 L263.1 196.9 L271.2 188.6 L279.2 184.0 L287.3 194.1 L295.3 200.8 L303.3 201.4 L311.4 206.1 L319.4 204.3 L327.5 201.6 L335.5 197.7 L343.6 202.7 L351.6 197.3 L359.6 205.6 L367.7 211.9 L375.7 215.6 L383.8 210.8 L391.8 194.1 L399.8 184.0 L407.9 178.1 L415.9 167.0 L419.9 164.4"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 64.0 L54.1 64.0 L62.1 64.0 L70.1 64.0 L78.2 64.0 L86.2 64.0 L94.3 64.0 L102.3 64.0 L110.3 64.0 L118.4 64.0 L126.4 64.0 L134.5 64.0 L142.5 64.0 L150.6 64.0 L158.6 64.0 L166.6 64.0 L174.7 64.0 L182.7 64.0 L190.8 64.0 L198.8 64.0 L206.8 70.6 L214.9 101.5 L222.9 139.6 L231.0 198.8 L239.0 215.8 L247.1 242.3 L255.1 261.4 L263.1 279.4 L271.2 327.4 L279.2 366.6 L287.3 382.0 L295.3 396.3 L303.3 415.3 L311.4 424.8 L319.4 439.2 L327.5 449.1 L335.5 481.9 L343.6 492.0 L351.6 501.0 L359.6 522.3 L367.7 530.2 L375.7 539.1 L383.8 561.8 L391.8 565.8 L399.8 576.7 L407.9 573.8 L415.9 581.0 L415.9 581.0"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 64.0 L54.1 64.0 L62.1 64.0 L70.1 64.0 L78.2 64.0 L86.2 64.0 L94.3 64.0 L102.3 64.0 L110.3 64.0 L118.4 64.0 L126.4 64.0 L134.5 64.0 L142.5 64.0 L150.6 64.0 L158.6 64.0 L166.6 64.0 L174.7 64.0 L182.7 64.0 L190.8 64.0 L198.8 68.4 L206.8 86.6 L214.9 115.0 L222.9 127.3 L231.0 151.1 L239.0 163.6 L247.1 203.1 L255.1 208.1 L263.1 221.6 L271.2 232.3 L279.2 230.1 L287.3 248.4 L295.3 260.4 L303.3 285.6 L311.4 290.3 L319.4 300.7 L327.5 342.0 L335.5 356.6 L343.6 330.7 L351.6 339.7 L359.6 360.0 L367.7 363.1 L375.7 381.2 L383.8 405.3 L391.8 419.1 L399.8 432.8 L407.9 434.6 L415.9 461.6 L415.9 461.6"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 64.0 L54.1 64.0 L62.1 64.0 L70.1 64.0 L78.2 64.0 L86.2 64.0 L94.3 64.0 L102.3 64.0 L110.3 169.6 L118.4 331.3 L126.4 400.9 L134.5 444.6 L142.5 490.2 L150.6 502.8 L158.6 468.4 L166.6 420.0 L174.7 361.3 L182.7 371.2 L190.8 345.5 L198.8 309.5 L206.8 270.8 L214.9 253.8 L222.9 243.2 L231.0 228.4 L239.0 192.8 L247.1 207.9 L255.1 189.3 L263.1 182.3 L271.2 173.8 L279.2 164.0 L287.3 174.5 L295.3 192.4 L303.3 212.0 L311.4 217.5 L319.4 218.6 L327.5 215.5 L335.5 220.9 L343.6 217.1 L351.6 211.4 L359.6 208.9 L367.7 220.3 L375.7 219.0 L383.8 276.6 L391.8 243.0 L399.8 236.7 L407.9 225.0 L415.9 227.7 L419.9 225.1"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 204.6 L54.1 201.3 L62.1 202.8 L70.1 203.4 L78.2 204.2 L86.2 203.7 L94.3 207.9 L102.3 200.3 L110.3 69.1 L118.4 143.0 L126.4 156.8 L134.5 169.5 L142.5 169.6 L150.6 181.1 L158.6 186.8 L166.6 199.2 L174.7 201.0 L182.7 206.3 L190.8 206.3 L198.8 208.5 L206.8 211.2 L214.9 209.6 L222.9 208.6 L231.0 206.2 L239.0 203.4 L247.1 203.2 L255.1 202.9 L263.1 208.7 L271.2 203.9 L279.2 206.4 L287.3 208.6 L295.3 211.3 L303.3 214.9 L311.4 212.8 L319.4 215.1 L327.5 215.9 L335.5 216.5 L343.6 215.0 L351.6 214.0 L359.6 214.2 L367.7 213.4 L375.7 214.9 L383.8 219.8 L391.8 222.0 L399.8 223.3 L407.9 222.2 L415.9 223.6 L419.9 220.9"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 166.0 L54.1 170.6 L62.1 172.7 L70.1 171.7 L78.2 174.8 L86.2 173.2 L94.3 173.8 L102.3 158.9 L110.3 64.0 L118.4 64.0 L126.4 66.0 L134.5 66.6 L142.5 64.3 L150.6 75.1 L158.6 88.3 L166.6 107.5 L174.7 116.3 L182.7 136.0 L190.8 141.6 L198.8 154.6 L206.8 163.6 L214.9 181.2 L222.9 190.1 L231.0 199.2 L239.0 208.4 L247.1 218.9 L255.1 224.4 L263.1 228.8 L271.2 240.1 L279.2 252.2 L287.3 257.7 L295.3 265.5 L303.3 268.9 L311.4 271.4 L319.4 274.0 L327.5 274.2 L335.5 275.8 L343.6 276.2 L351.6 276.6 L359.6 276.6 L367.7 278.0 L375.7 279.2 L383.8 287.1 L391.8 294.0 L399.8 296.2 L407.9 299.4 L415.9 304.5 L419.9 304.0"/>
+<path fill="none" stroke="#eb6834" stroke-width="1.5" opacity="0.85" stroke-dasharray="5 3" d="M46.0 450.4 L54.1 442.2 L62.1 434.8 L70.1 425.7 L78.2 418.8 L86.2 406.2 L94.3 400.4 L102.3 378.5 L110.3 243.8 L118.4 295.2 L126.4 294.7 L134.5 286.9 L142.5 267.1 L150.6 262.9 L158.6 252.9 L166.6 250.3 L174.7 243.9 L182.7 241.2 L190.8 234.6 L198.8 231.6 L206.8 218.2 L214.9 200.3 L222.9 208.4 L231.0 205.9 L239.0 201.9 L247.1 190.8 L255.1 189.0 L263.1 188.8 L271.2 187.0 L279.2 187.7 L287.3 189.0 L295.3 194.7 L303.3 194.2 L311.4 196.7 L319.4 197.2 L327.5 196.8 L335.5 199.2 L343.6 201.5 L351.6 209.7 L359.6 220.6 L367.7 232.0 L375.7 233.2 L383.8 232.3 L391.8 237.0 L399.8 236.1 L407.9 231.6 L415.9 227.3 L419.9 223.2"/>
+<line x1="428" y1="130.1" x2="442" y2="66.0" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="62.0" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="70.0" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">+6%</tspan> Securities and investments</text>
+<line x1="428" y1="140.8" x2="442" y2="86.9" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="82.9" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="90.9" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">+5%</tspan> Tax preparation services</text>
+<line x1="428" y1="164.4" x2="442" y2="107.8" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="103.8" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="111.8" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">+3%</tspan> Office administrative services</text>
+<line x1="428" y1="166.0" x2="442" y2="128.6" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="124.6" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="132.6" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">+3%</tspan> Legal services</text>
+<line x1="428" y1="181.4" x2="442" y2="149.5" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="145.5" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="153.5" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">+2%</tspan> Testing laboratories</text>
+<line x1="428" y1="199.7" x2="442" y2="170.4" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="166.4" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="174.4" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">+0%</tspan> Management consulting</text>
+<line x1="428" y1="214.4" x2="442" y2="191.3" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="187.3" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="195.3" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-1%</tspan> Insurance agencies and brokerages</text>
+<line x1="428" y1="219.5" x2="442" y2="212.2" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="208.2" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="216.2" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-1%</tspan> Payroll services</text>
+<line x1="428" y1="220.0" x2="442" y2="233.0" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="229.0" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="237.0" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-1%</tspan> Other accounting and bookkeeping</text>
+<line x1="428" y1="220.9" x2="442" y2="253.9" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="249.9" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="257.9" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-1%</tspan> Management of companies</text>
+<line x1="428" y1="223.2" x2="442" y2="274.8" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="270.8" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="278.8" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-2%</tspan> Scientific research and development</text>
+<line x1="428" y1="225.1" x2="442" y2="295.7" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="291.7" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="299.7" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-2%</tspan> Travel arrangement and reservation</text>
+<line x1="428" y1="240.5" x2="442" y2="316.6" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="312.6" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="320.6" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-3%</tspan> Architectural services</text>
+<line x1="428" y1="242.4" x2="442" y2="337.4" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="333.4" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="341.4" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-3%</tspan> Specialized design</text>
+<line x1="428" y1="251.4" x2="442" y2="358.3" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="354.3" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="362.3" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-4%</tspan> Software publishers</text>
+<line x1="428" y1="279.1" x2="442" y2="379.2" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="375.2" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="383.2" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-6%</tspan> Insurance carriers</text>
+<line x1="428" y1="297.0" x2="442" y2="400.1" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="396.1" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="404.1" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-7%</tspan> Advertising and related</text>
+<line x1="428" y1="304.0" x2="442" y2="421.0" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="417.0" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="425.0" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-8%</tspan> Credit intermediation</text>
+<line x1="428" y1="306.7" x2="442" y2="441.8" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="437.8" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="445.8" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-8%</tspan> CPA offices</text>
+<line x1="428" y1="312.3" x2="442" y2="462.7" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="458.7" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="466.7" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-8%</tspan> Computer systems design</text>
+<line x1="428" y1="314.6" x2="442" y2="483.6" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="479.6" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="487.6" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-9%</tspan> Custom computer programming</text>
+<line x1="428" y1="346.9" x2="442" y2="504.5" stroke="#2a78d6" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="500.5" width="8" height="8" rx="2" fill="#2a78d6"/>
+<text x="457" y="508.5" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-11%</tspan> Real estate agents and brokers</text>
+<line x1="428" y1="461.6" x2="442" y2="525.4" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="521.4" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="529.4" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-20%</tspan> Collection agencies</text>
+<line x1="428" y1="516.9" x2="442" y2="546.2" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="542.2" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="550.2" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-24%</tspan> Marketing research and polling</text>
+<line x1="428" y1="527.3" x2="442" y2="567.1" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="563.1" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="571.1" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-25%</tspan> Newspaper and book publishers</text>
+<line x1="428" y1="581.0" x2="442" y2="588.0" stroke="#eb6834" stroke-width="0.75" opacity="0.6"/>
+<rect x="444" y="584.0" width="8" height="8" rx="2" fill="#eb6834"/>
+<text x="457" y="592.0" font-size="11" fill="var(--text-primary,#111)"><tspan font-weight="500">-29%</tspan> Telephone call centers</text>
+<text x="68.1" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2019</text>
+<text x="116.4" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2020</text>
+<text x="164.6" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2021</text>
+<text x="212.9" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2022</text>
+<text x="261.1" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2023</text>
+<text x="309.4" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2024</text>
+<text x="357.6" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2025</text>
+<text x="405.9" y="610" font-size="11" text-anchor="middle" fill="var(--text-muted,#888)">2026</text>
+</svg></div>
+    <figcaption><b>Figure 3.</b> Jobs in desk-work industries relative to all private jobs, December 2022 = 100. Every industry of the test is drawn, including those that do not fit the hypothesis.</figcaption>
+  </figure>
+</section>
+
+<section style="padding-top:28px">
+  <div class="col">
+    <h3>3.7 Income that is not pay is again growing faster than pay</h3>
+    <p>In the nonfarm business sector, output can be split into what is paid to labor and the rest. The table gives the real growth of each over the same quarter a year earlier.</p>
+    <div class="tw"><table class="tnum">
+      <thead><tr><th>Quarter</th><th>Labor share, %</th><th>Labor income</th><th>Other income</th><th>Difference</th></tr></thead>
+      <tbody>
+        <tr><td>2024 Q4</td><td>54.5</td><td>+2.8</td><td>+2.7</td><td>−0.1</td></tr>
+        <tr><td>2025 Q2</td><td>54.3</td><td>+2.5</td><td>+3.1</td><td>+0.5</td></tr>
+        <tr><td>2025 Q3</td><td>53.8</td><td>+1.8</td><td>+4.5</td><td>+2.7</td></tr>
+        <tr><td>2025 Q4</td><td>54.1</td><td>+1.9</td><td>+3.6</td><td>+1.7</td></tr>
+        <tr><td>2026 Q1</td><td>54.0</td><td>+1.8</td><td>+5.0</td><td>+3.2</td></tr>
+        <tr><td>2026 Q2</td><td>53.3</td><td>+0.7</td><td>+4.8</td><td>+4.1</td></tr>
+        <tr><td>2026 Q3</td><td>53.0</td><td>+0.6</td><td>+4.2</td><td>+3.5</td></tr>
+      </tbody>
+    </table></div>
+    <p>Through 2024 and the first half of 2025 the two grew at the same pace, as they did on average in 2011–2019 (+3.0% and +2.9%). Since the third quarter of 2025 the rest grows 2 to 4 points faster than labor income, and the labor share has fallen from 54.5% to 53.0%. A difference of this size also occurred in 2022, so five quarters do not make a trend. The series covers the whole business sector; we have no such split for the information sector.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="sec-head"><div class="sec-num">4</div><h2>How to interpret this</h2></div>
+    <p><strong>The economy-wide fall in hiring is a general slowdown.</strong> It is the same size where exposure to AI is high and where it is low, and it happened in 2022–2024, before models could carry out long tasks on their own. Nothing in these data ties it to AI.</p>
+    <p><strong>The worsening for graduates is older than AI and has grown recently.</strong> The advantage of recent graduates over all workers shrank for thirty years and was gone by 2019. What is new since 2023 is that people with a degree do worse than the cycle predicts while young people without one do not. That fits a weak market for office work. It does not say what weakened it.</p>
+    <p><strong>In software, the end of the hiring boom explains the first two years and not the rest.</strong> If the fall were only a correction, it would stop when the surplus was gone. The surplus was gone by 2024. Since then software industries have moved 11–15% below the rest of the economy, and layoffs in the information sector have risen while they stayed low elsewhere. Something beyond the correction is at work in 2025–2026.</p>
+    <p><strong>That something is not identified.</strong> AI is one candidate, and the timing fits: the growth of software relative to the economy changed sign at the end of 2022. Other candidates fit the same timing and were not tested here: moving work abroad, interest rates that stayed high, and an industry whose 3.3% yearly growth would have slowed anyway.</p>
+    <p><strong>Call centers are the clearest case.</strong> They were shrinking before 2022, by 3% a year relative to the economy, and have shrunk by 7–11% a year since. Legal services moved the other way, from −1.0 to +1.5.</p>
+    <p><strong>The signature hypothesis has the right direction and weak support.</strong> The large difference on all 26 industries rests mostly on the industries that suggested the hypothesis. On the 17 labelled in advance the difference is small, and it reverses when industries are weighted by size.</p>
+    <p><strong>The change in income is too recent to read.</strong> It agrees in direction with fewer hires and higher output, and it is five quarters long.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <div class="sec-head"><div class="sec-num">5</div><h2>What cannot be said yet</h2></div>
+    <ul>
+      <li><strong>How much of the fall in software is AI.</strong> Nothing here separates it from offshoring, interest rates or a slower industry.</li>
+      <li><strong>What happens to occupations.</strong> All job counts are by industry. A developer at a bank or an analyst at a factory is not in the software industries, and a developer who moved from a software company to a bank looks like a lost job here. Counts by occupation would settle whether there are fewer developers or only fewer at software companies.</li>
+      <li><strong>Whether juniors are cut first.</strong> The series do not split jobs by seniority or age.</li>
+      <li><strong>How many jobs are "missing".</strong> The 2015–2019 trend is a local fit. Before 2015 the same industries were as far from that line as they are now (computer systems design was 13% below it in 2010). The direction and the change of sign are reliable; a count of missing jobs is not.</li>
+      <li><strong>Whether the change at the turn of 2025–2026 is real.</strong> In the information sector layoffs, job openings and the gap to trend all shift around then. BLS revises its job counts every January, and we have not checked whether the revision alone produces the shift. Industry-level JOLTS rates are noisy, and the latest 9–12 months of all series are preliminary.</li>
+      <li><strong>Whether cheap verification matters.</strong> The hypothesis has a second half: AI presses most where the result is cheap to check. We tested only the signature half. Labelling industries by how cheap checking is would have to be done by someone who has not seen these numbers.</li>
+      <li><strong>How many people work below their qualification.</strong> A person counts as employed after one paid hour in the survey week. An engineer delivering food is employed. The share of recent graduates in jobs that need no degree has barely moved, but that measure looks at the occupation and misses a senior developer who took a junior post.</li>
+      <li><strong>Anything outside the United States.</strong></li>
+    </ul>
+    <p>Names of the detailed BLS industries in the tables were matched to their codes by hand and still need to be checked against the BLS catalogue.</p>
+    <p class="callout">Data: BLS (JOLTS, Current Employment Statistics, Productivity and Costs), Federal Reserve Bank of New York (The Labor Market for Recent College Graduates). The scripts and the downloaded series are not published yet.</p>
+  </div>
+</section>
+
+<section>
+  <div class="col">
+    <p class="foot"><a href="../">← notes</a> · <a href="https://github.com/Alatip">github.com/Alatip</a></p>
+  </div>
+</section>
+</div>
+</body>
+</html>
