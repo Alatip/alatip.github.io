@@ -141,7 +141,7 @@ hr.r{border:none; border-top:1px solid var(--rule); margin:0}
     <div class="eyebrow">Working note · Learning layers</div>
     <h1 style="margin-top:.5em">Looking for Structure in the Activation Space of a GPT-2-Style Transformer</h1>
     <p style="margin-top:.6em; font-size:1.12rem; color:var(--ink2)">A working picture from a network trained on a small world of formulas: which subsystems we could separate, how each of them is built, and how they are connected.</p>
-    <div class="byline"><span>11 December 2026</span><span>working note</span></div>
+    <div class="byline"><span>11 December 2026</span><span>working note</span><span><a href="https://doi.org/10.5281/zenodo.25085600">doi:10.5281/zenodo.25085600</a></span></div>
     <div class="abstract">
       <span class="eyebrow">Abstract</span>
       <p>We trained GPT-2-style transformers (0.8 million parameters, four blocks) from scratch on a small world of arithmetic formulas. At each step the network chooses which operation to compute next, writes the digits of its result, and copies the rest of the formula. The part that chooses (a decision machine) and the parts that compute (skills) can be separated in part. The neurons that compare the priorities of operations and the neurons that compute results barely overlap, and switching off the computing neurons leaves the choice unchanged. The two parts are not independent modules: there is no clean interface between them, the separation appears only after both are learned, and distinct choice neurons were found for one kind of choice only. The choice is probabilistic in one tested sense, it reproduces the frequencies of the training data: if a share s of examples shows the wrong operation, the network picks the right one with probability close to 1 − s. Training does not average this noise out: it passes into the choice almost one to one. Each part changes when the data bear on it. Fine-tuning data about the choice alone retrain it in about 50 steps while computation stays; new operations leave the choice in place but overwrite the computation of old operations, which is hidden and not erased: it returns 21 times faster than it was first learned. Skills share neurons: addition, digit-wise addition without carry and subtraction use mostly the same neurons (77–87% overlap), and maximum uses part of them. Separately, 29% of neurons have a near-copy in the same network.</p>
@@ -1174,15 +1174,17 @@ GSM-Symbolic problems.</p>
 <section>
   <div class="col">
     <div class="sec-head"><h2>How to cite</h2></div>
-<p>Latipov, A. (2026). <em>Looking for Structure in the Activation Space of a GPT-2-Style Transformer</em>. Working note,
-11 December 2026. https://alatip.github.io/activation-space-structure/</p>
+<p>Latipov, A. (2026). <em>Looking for Structure in the Activation Space of a GPT-2-Style Transformer</em>. Working note.
+Zenodo. https://doi.org/10.5281/zenodo.25085600</p>
 <pre><code>@misc{latipov2026structure,
   author       = {Latipov, Aziz},
   title        = {Looking for Structure in the Activation Space of a {GPT}-2-Style Transformer},
   year         = {2026},
   month        = dec,
+  publisher    = {Zenodo},
   note         = {Working note},
-  howpublished = {\url{https://alatip.github.io/activation-space-structure/}}
+  doi          = {10.5281/zenodo.25085600},
+  url          = {https://doi.org/10.5281/zenodo.25085600}
 }</code></pre>
   </div>
 </section>
