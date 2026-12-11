@@ -132,7 +132,7 @@ hr.r{border:none; border-top:1px solid var(--rule); margin:0}
 .ex + .ex{padding-top:4px}
 .ctx{font-family:"JetBrains Mono",monospace; font-size:.78rem; color:var(--ink2); padding:16px 22px 0; line-height:1.6}
 </style>
-<style>.tw.text td,.tw.text th{text-align:left; vertical-align:top} .tw.text table{font-family:"Source Serif 4",Georgia,serif; font-size:.9rem} .todo{background:var(--warn-bg); color:var(--warn-ink); padding:.05em .3em; border-radius:3px} .col h3{margin-top:1.6em} .col ul ul{margin-top:.2em}</style>
+<style>pre{font-family:"JetBrains Mono",ui-monospace,monospace; font-size:.78rem; line-height:1.5; background:var(--sunk); border:1px solid var(--rule); border-radius:6px; padding:.8em 1em; overflow-x:auto} .tw.text td,.tw.text th{text-align:left; vertical-align:top} .tw.text table{font-family:"Source Serif 4",Georgia,serif; font-size:.9rem} .todo{background:var(--warn-bg); color:var(--warn-ink); padding:.05em .3em; border-radius:3px} .col h3{margin-top:1.6em} .col ul ul{margin-top:.2em}</style>
 </head>
 <body>
 <div class="page">
@@ -1169,6 +1169,22 @@ GSM-Symbolic problems.</p>
 <p>Wide networks (width 256, 1–2 blocks) were trained on the mix, and narrow networks with 2 or 4 blocks with staged training, heights opened by quarters of the same 80,000 steps. At equal parameters, 8 narrow blocks beat 2 wide ones on left-deep formulas by 4.76 heights of area [3.53, 6.00]; with one block a wide network performs like a narrow one; at 2 blocks this is not settled because of one narrow network that stalled on the mix. Staged training raised the area in 5 of 6 networks, by 2.03 heights on average [1.56, 2.49], though not settled per block count; one 4-block network went from h<em> = 3 to 10. With stages, 2 blocks still stop at h</em> = 3 in all seeds. At the end of each quarter the network is accurate up to the opened height and near guessing above it. Balanced trees with 4 blocks or fewer did not yield to more steps, width or stages.</p>
 <h3>Experiment 21: Numbers longer than two digits</h3>
 <p>Base networks (3 seeds) were trained from scratch on numbers of 2–6 digits, and stages carried networks to the next length (5,000 steps on longer numbers only), with controls. Every length is learned (whole steps 0.997–0.999). On any other length a network almost never gets a whole step right (0.000–0.007), because it ends each number after exactly its own number of digits: on shorter numbers it adds a digit (0.94), on longer ones it ends early (0.85). A stage removes the old length in its first 100 steps (whole step 0.998 to 0.004), mostly through that end-of-number token. Retention on the old length (the share of above-format accuracy kept) is 0.79 for choice and 0.93 for execution, the reverse of experiment 6. Stages learn 65–1,000 times faster than training from scratch, in cumulative learning-rate steps, and the new highest digit comes last. One execution set serves all digits (overlap 3.5 times chance). For max, accuracy on the highest differing digit falls as such cases get rarer (0.54 on the rarest six-digit cases), and whether the used part of the network grows with length is not settled; a width ladder for A6 was not run.</p>
+  </div>
+</section>
+<section>
+  <div class="col">
+    <div class="sec-head"><h2>How to cite</h2></div>
+<p>Latipov, A. (2026). <em>Looking for Structure in the Activation Space of a GPT-2-Style Transformer</em>. Working note,
+11 December 2026. https://alatip.github.io/activation-space-structure/</p>
+<p>A DOI will be added here when the note is archived on Zenodo.</p>
+<pre><code>@misc{latipov2026structure,
+  author       = {Latipov, Aziz},
+  title        = {Looking for Structure in the Activation Space of a {GPT}-2-Style Transformer},
+  year         = {2026},
+  month        = dec,
+  note         = {Working note},
+  howpublished = {\url{https://alatip.github.io/activation-space-structure/}}
+}</code></pre>
   </div>
 </section>
 
